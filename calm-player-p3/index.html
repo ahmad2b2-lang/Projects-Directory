@@ -94,6 +94,7 @@ textarea.input{min-height:96px;resize:none}
 .toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translateX(-50%);background:#211A4D;color:#fff;padding:12px 16px;border-radius:16px;font-weight:800;font-size:15px;z-index:90;max-width:92vw;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 [data-theme="dark"] .toast{background:#F4F2FF;color:#211A4D}
 .toast.on{opacity:1}
+.backdrop.on ~ .toast{bottom:calc(96px + var(--safe-b))}
 .toast.act{pointer-events:auto}
 .toast button{color:#43C8FF;font-weight:900}
 [data-theme="dark"] .toast button{color:#1E86EE}
@@ -166,6 +167,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .sres.shorts .th{width:52px;height:84px}
 .sres small{display:block;margin-top:2px}
 .dur{position:absolute;inset-inline-end:5px;bottom:5px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;z-index:1;direction:ltr}
+.sfoot{position:sticky;bottom:calc(-22px - var(--safe-b));margin:10px -18px calc(-22px - var(--safe-b));padding:12px 18px calc(16px + var(--safe-b));background:var(--sheet);box-shadow:0 -10px 20px rgba(0,0,0,.18);z-index:2}
 .addmark,.okmark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:900;font-size:18px}
 .addmark{background:rgba(67,200,255,.16);color:var(--teal)}
 .okmark{background:#22C58B;color:#fff}
@@ -815,7 +817,7 @@ function searchSheet(focus){
       : r ? r.map((v,i) => `<button class="vrow sres ${S.kind}" data-r="${i}"><span class="th ${S.kind}">${thImg(v.id)}${v.seconds ? `<span class="dur">${fmt(v.seconds)}</span>` : ''}</span>
           <span class="tx"><b>${esc(v.title)}</b><small>${esc(v.channel)}</small></span>${S.added.has(v.id) ? `<span class="okmark">✓</span>` : `<span class="addmark">＋</span>`}</button>`).join('') : ''}</div>
     <button class="link center" id="sPaste">${t('paste_instead')}</button>
-    ${S.added.size ? `<button class="btn primary wide" id="sDone" style="margin-top:8px">${t('done')}</button>` : ''}`);
+    ${S.added.size ? `<div class="sfoot"><button class="btn primary wide" id="sDone">✓ ${t('done')} · ${t('added_sum', { a:S.added.size })}</button></div>` : ''}`);
   $('#sForm').onsubmit = e => { e.preventDefault(); const q = $('#sQ').value.trim(); if(q){ $('#sQ').blur(); runSearch(q); } };
   $$('#sheet [data-kind]').forEach(b => b.onclick = () => { S.kind = b.dataset.kind; S.q = $('#sQ').value.trim(); if(S.q) runSearch(S.q); else searchSheet(false); });
   $$('#sheet [data-r]').forEach(b => b.onclick = () => {
