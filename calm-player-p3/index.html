@@ -94,7 +94,7 @@ textarea.input{min-height:96px;resize:none}
 .toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translateX(-50%);background:#211A4D;color:#fff;padding:12px 16px;border-radius:16px;font-weight:800;font-size:15px;z-index:90;max-width:92vw;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 [data-theme="dark"] .toast{background:#F4F2FF;color:#211A4D}
 .toast.on{opacity:1}
-.backdrop.on ~ .toast{bottom:calc(96px + var(--safe-b))}
+#home.on ~ .toast,.backdrop.on ~ .toast{bottom:calc(96px + var(--safe-b))}
 .toast.act{pointer-events:auto}
 .toast button{color:#43C8FF;font-weight:900}
 [data-theme="dark"] .toast button{color:#1E86EE}
@@ -134,6 +134,11 @@ textarea.input{min-height:96px;resize:none}
 .hero .go{position:absolute;inset-inline-end:14px;bottom:14px;width:42px;height:42px;border-radius:50%;background:#fff;color:#1E86EE;display:grid;place-items:center;font-size:17px}
 .sec{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 10px}
 .sec h3{font-size:20px;margin:0}.sec span{color:var(--mute);font-size:14px}
+.htabs{margin:20px 0 14px}
+.htabs button{font-family:var(--fh);font-size:16px}
+.tile .by{display:block;color:var(--mute);font-size:12px;margin:0 2px}
+.pubchip{position:absolute;inset-inline-end:8px;top:8px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 8px;border-radius:999px;z-index:1}
+.vis{margin:4px 0 16px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tile{text-align:start;min-width:0;display:block;align-self:start}
 .tile .th{height:112px;font-size:38px;box-shadow:var(--shadow)}
@@ -382,7 +387,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
   <div class="wrap">
     <div class="hello"><div><small id="greet"></small><h2 id="hiName"></h2></div><button class="avatar" id="avatarBtn" aria-label="Account"></button></div>
     <div id="contBox"></div>
-    <div class="sec"><h3 data-i="my_playlists"></h3><span id="plCount"></span></div>
+    <div class="seg htabs" id="homeTabs"><button data-tab="mine" data-i="my_playlists"></button><button data-tab="public" data-i="public_lists"></button></div>
     <div id="tiles"></div>
     <span class="sync"></span>
   </div>
@@ -405,6 +410,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
     <div class="ed-top"><h2 data-i="edit_playlist"></h2><button class="pill blue" id="edDone" data-i="done"></button></div>
     <input class="input" id="edName" maxlength="60">
     <p class="hintline" data-i="rename_hint"></p>
+    <div class="lbl" data-i="vis_label"></div>
+    <div class="seg vis" id="edVis"><button data-vis="0" data-i="vis_private"></button><button data-vis="1" data-i="vis_public"></button></div>
     <button class="addrow" id="edAdd"><span class="th">＋</span><span data-i="add_videos"></span></button>
     <div id="edList"></div>
     <button class="del-pl" id="edDelete">🗑 <span data-i="delete_pl"></span></button>
@@ -530,7 +537,14 @@ const STR = {
   tour_go:"Let's go!", open:'Open',
   search_ph:'Search YouTube…', search_go:'Search', searching:'Searching…', no_results:'Nothing found. Try other words.',
   s_no_key:'Search is not switched on yet — the YouTube key is missing.', s_quota:"Today's searches are used up. Try again tomorrow.", s_bad_key:'The YouTube key is not working.',
-  s_hint:'Search YouTube and tap a video to add it.', paste_instead:'Paste a link instead', added_mark:'Added ✓', search_again:'Back to search'
+  s_hint:'Search YouTube and tap a video to add it.', paste_instead:'Paste a link instead', added_mark:'Added ✓', search_again:'Back to search',
+  public_lists:'🌍 Public', by:'by {name}', vis_label:'Who can see it', vis_private:'🔒 Only me', vis_public:'🌍 Everyone',
+  made_public:'Now everyone in the app can see it', made_private:'Now only you can see it', save_copy:'＋ Save a copy', copied:'Saved to your playlists ✓',
+  no_public:'No public playlists yet', no_public_t:'When someone makes a playlist public, it shows up here.', public_badge:'🌍 Public',
+  inst_t:'Install Youth Player 📲', inst_b:'Put it on your home screen: it opens full screen like a real app, starts faster, and you can share YouTube videos straight to it.',
+  inst_go:'Install', inst_later:'Later', inst_never:"Don't ask again", inst_row:'Install the app',
+  inst_ios:'In Safari, tap the Share button ⬆ at the bottom, then choose “Add to Home Screen”.',
+  inst_android:'Tap the browser menu ⋮ at the top, then choose “Install app” or “Add to Home screen”.', inst_ok:'Installed ✓ — open it from your home screen'
  },
  ar: {
   appName:'مشغّل الشباب', tagline:'قوائم تشغيلك الخاصة بك.', signin:'تسجيل الدخول', signup:'إنشاء حساب', username:'اسم المستخدم', password:'كلمة المرور',
@@ -582,11 +596,18 @@ const STR = {
   tour_go:'لنبدأ!', open:'فتح',
   search_ph:'ابحث في يوتيوب…', search_go:'بحث', searching:'جارٍ البحث…', no_results:'لم نجد شيئاً. جرّب كلمات أخرى.',
   s_no_key:'البحث غير مفعّل بعد — مفتاح يوتيوب غير موجود.', s_quota:'انتهت عمليات البحث لهذا اليوم. حاول غداً.', s_bad_key:'مفتاح يوتيوب لا يعمل.',
-  s_hint:'ابحث في يوتيوب واضغط على فيديو لإضافته.', paste_instead:'الصق رابطاً بدلاً من ذلك', added_mark:'أُضيف ✓', search_again:'العودة إلى البحث'
+  s_hint:'ابحث في يوتيوب واضغط على فيديو لإضافته.', paste_instead:'الصق رابطاً بدلاً من ذلك', added_mark:'أُضيف ✓', search_again:'العودة إلى البحث',
+  public_lists:'🌍 العامة', by:'من {name}', vis_label:'من يمكنه رؤيتها', vis_private:'🔒 أنا فقط', vis_public:'🌍 الجميع',
+  made_public:'أصبحت مرئية لكل مستخدمي التطبيق', made_private:'أصبحت مرئية لك فقط', save_copy:'＋ احفظ نسخة', copied:'حُفظت في قوائمك ✓',
+  no_public:'لا توجد قوائم عامة بعد', no_public_t:'عندما يجعل أحدهم قائمته عامة ستظهر هنا.', public_badge:'🌍 عامة',
+  inst_t:'ثبّت مشغّل الشباب 📲', inst_b:'ضعه على الشاشة الرئيسية: يفتح بملء الشاشة كتطبيق حقيقي، ويعمل أسرع، ويمكنك مشاركة فيديوهات يوتيوب إليه مباشرة.',
+  inst_go:'تثبيت', inst_later:'لاحقاً', inst_never:'لا تسألني مرة أخرى', inst_row:'ثبّت التطبيق',
+  inst_ios:'في سفاري اضغط زر المشاركة ⬆ في الأسفل، ثم اختر «إضافة إلى الشاشة الرئيسية».',
+  inst_android:'اضغط قائمة المتصفح ⋮ في الأعلى، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', inst_ok:'تم التثبيت ✓ — افتحه من الشاشة الرئيسية'
  }
 };
 let db = { lang:'ar', theme:'auto', userId:null, lock:null, lockAction:'kids', lockMins:20, pinHash:null, pinDirty:false, playlists:[], kids:null,
-  autoNext:true, hintSeen:false, dirty:[], gone:[], synced:false, cont:null };
+  autoNext:true, hintSeen:false, dirty:[], gone:[], synced:false, cont:null, publicLists:[], homeTab:'mine', install:{} };
 function load(){
   try{ const r = localStorage.getItem(KEY); if(r) db = Object.assign(db, JSON.parse(r)); }catch(e){}
   if(!Array.isArray(db.playlists)) db.playlists = [];
@@ -612,7 +633,7 @@ function rerender(){
 /* ================= STORAGE & SYNC ================= */
 let dirty = new Set(), gone = new Set();
 function save(){ db.dirty = [...dirty]; db.gone = [...gone]; try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){} }
-function touch(id, delay=700){ dirty.add(id); save(); scheduleSync(delay); }
+function touch(id, delay=700){ if(!isMine(id)){ save(); return; } dirty.add(id); save(); scheduleSync(delay); }
 let syncT = null, syncing = false, syncState = 'saved';
 function setSync(s){
   syncState = s;
@@ -621,7 +642,7 @@ function setSync(s){
 }
 function scheduleSync(ms=700){ clearTimeout(syncT); syncT = setTimeout(syncNow, ms); }
 const toRow = p => ({ id:p.id, name:(p.name || 'Playlist').slice(0,80), type:p.type, items:p.items.map(i => ({ id:i.id, title:i.title || '' })),
-  last_index:p.last || 0, shuffle:p.shuffle !== false, created_at:p.created, owner:auth.uid });
+  last_index:p.last || 0, shuffle:p.shuffle !== false, is_public:!!p.isPublic, created_at:p.created, owner:auth.uid });
 async function syncNow(){
   if(!auth) return;
   if(syncing){ scheduleSync(600); return; }
@@ -644,11 +665,11 @@ async function pull(){
   if(!auth) return;
   if(!db.synced) setSync('loading');
   try{
-    const r = await api('/rest/v1/player_playlists?select=id,name,type,items,last_index,shuffle,created_at&order=created_at.desc');
+    const r = await api('/rest/v1/player_playlists?select=id,name,type,items,last_index,shuffle,is_public,created_at&order=created_at.desc');
     if(!r.ok) throw 0;
     const rows = await r.json(), local = new Map(db.playlists.map(p => [p.id, p]));
     const out = rows.filter(x => !gone.has(x.id)).map(x => dirty.has(x.id) && local.get(x.id) ? local.get(x.id)
-      : { id:x.id, name:x.name, type:x.type, items:Array.isArray(x.items) ? x.items : [], last:x.last_index || 0, shuffle:x.shuffle !== false, created:x.created_at });
+      : { id:x.id, name:x.name, type:x.type, items:Array.isArray(x.items) ? x.items : [], last:x.last_index || 0, shuffle:x.shuffle !== false, isPublic:!!x.is_public, created:x.created_at });
     db.playlists.forEach(p => { if(dirty.has(p.id) && !rows.some(x => x.id === p.id)) out.push(p); });
     out.sort((a,b) => String(b.created || '').localeCompare(String(a.created || '')));
     db.playlists = out; db.synced = true; save();
@@ -660,14 +681,24 @@ async function pull(){
   }catch(e){ setSync('offline'); if(screen === 'home') renderHome(); }
 }
 addEventListener('online', () => scheduleSync(100));
-document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && screen === 'home') pull(); });
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && screen === 'home'){ pull(); if(db.homeTab === 'public') loadPublic(); } });
 
 /* ================= HELPERS ================= */
 const uid = () => (Date.now().toString(36) + Math.random().toString(36).slice(2,6)).slice(-12);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const thumb = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const thImg = id => id ? `<img src="${thumb(id)}" alt="" loading="lazy" onerror="this.remove()">` : '';
-const getPl = id => db.playlists.find(p => p.id === id);
+const getPl = id => db.playlists.find(p => p.id === id) || (db.publicLists || []).find(p => p.id === id);
+const isMine = id => db.playlists.some(p => p.id === id);
+async function loadPublic(){
+  try{
+    const r = await api('/rest/v1/rpc/calm_public_lists', { method:'POST', body:'{}' }); if(!r.ok) return;
+    const old = new Map((db.publicLists || []).map(p => [p.id, p]));
+    db.publicLists = (await r.json()).map(x => ({ id:x.id, name:x.name, type:x.type, items:Array.isArray(x.items) ? x.items : [], created:x.created_at,
+      by:x.username, shuffle: old.has(x.id) ? old.get(x.id).shuffle : true, last:0 }));
+    save(); if(screen === 'home' && db.homeTab === 'public') renderHome();
+  }catch(e){}
+}
 const titleOf = it => (it && it.title) || t('untitled');
 const countLabel = p => t(p.type === 'shorts' ? 'shorts_n' : 'videos_n', { n:p.items.length });
 let toastT;
@@ -762,8 +793,19 @@ function renderHome(){
       <span class="go ltr">▶</span></button>`;
     $('#contCard').onclick = () => openPlayer(cp.id, { startId:c.vid });
   } else cb.innerHTML = '';
-  // Tiles
-  const T = $('#tiles'); $('#plCount').textContent = db.playlists.length || '';
+  // Tabs: my playlists / public playlists
+  const tab = db.homeTab === 'public' ? 'public' : 'mine';
+  $$('#homeTabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const T = $('#tiles');
+  if(tab === 'public'){
+    const L = db.publicLists || [];
+    if(!L.length){ T.className = ''; T.innerHTML = `<div class="empty"><b>${t('no_public')}</b>${t('no_public_t')}</div>`; return; }
+    T.className = 'tiles';
+    T.innerHTML = L.map(p => `<button class="tile ${p.type}" data-open="${p.id}">
+      <span class="th ${p.type}">${p.items[0] ? thImg(p.items[0].id) : '▶'}<span class="chipT">${p.type === 'shorts' ? '▮' : '▬'} ${countLabel(p)}</span></span>
+      <b>${esc(p.name)}</b><small class="by">${esc(t('by', { name:p.by }))}</small></button>`).join('');
+    return;
+  }
   if(!db.playlists.length){
     T.className = '';
     T.innerHTML = !db.synced
@@ -773,9 +815,10 @@ function renderHome(){
   }
   T.className = 'tiles';
   T.innerHTML = db.playlists.map(p => `<button class="tile ${p.type}" data-open="${p.id}">
-      <span class="th ${p.type}">${p.items[0] ? thImg(p.items[0].id) : (p.type === 'shorts' ? '▮' : '▶')}<span class="chipT">${p.type === 'shorts' ? '▮' : '▬'} ${countLabel(p)}</span></span>
+      <span class="th ${p.type}">${p.items[0] ? thImg(p.items[0].id) : (p.type === 'shorts' ? '▮' : '▶')}${p.isPublic ? '<span class="pubchip">🌍</span>' : ''}<span class="chipT">${p.type === 'shorts' ? '▮' : '▬'} ${countLabel(p)}</span></span>
       <b>${esc(p.name)}</b><small>${t(p.type === 'shorts' ? 'type_shorts' : 'type_videos')}</small></button>`).join('');
 }
+$('#homeTabs').onclick = e => { const b = e.target.closest('[data-tab]'); if(!b) return; db.homeTab = b.dataset.tab; save(); renderHome(); if(db.homeTab === 'public') loadPublic(); };
 $('#tiles').onclick = e => { const b = e.target.closest('[data-open]'); if(b) openPl(b.dataset.open); };
 $('#fab').onclick = () => openAddSheet();
 $('#avatarBtn').onclick = openAccount;
@@ -786,11 +829,13 @@ function openAccount(){
     <div class="seg"><button data-lang="ar" class="${db.lang === 'ar' ? 'on' : ''}">العربية</button><button data-lang="en" class="${db.lang === 'en' ? 'on' : ''}">English</button></div>
     <div class="lbl">${t('theme')}</div>
     <div class="seg">${['auto','light','dark'].map(x => `<button data-th="${x}" class="${th === x ? 'on' : ''}">${t('th_' + x)}</button>`).join('')}</div>
+    ${canInstall() ? `<button class="btn primary wide" id="acInst" style="margin-bottom:10px">📲 ${t('inst_row')}</button>` : ''}
     <button class="btn ghost wide" id="acTour">✨ ${t('tour_again')}</button>
     <button class="btn ghost wide" id="acOut" style="margin-top:10px;color:var(--coral)">${t('logout')}</button>`);
   $$('#sheet [data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); openAccount(); });
   $$('#sheet [data-th]').forEach(b => b.onclick = () => { db.theme = b.dataset.th; save(); applyTheme(); openAccount(); });
   $('#acTour').onclick = () => { closeSheet(); startTour(); };
+  const ai = $('#acInst'); if(ai) ai.onclick = installSheet;
   $('#acOut').onclick = () => confirmBox(t('logout_q'), t('logout_t'), t('logout'), () => signOut());
 }
 
@@ -923,10 +968,16 @@ function openPl(id){ plId = id; show('plpage'); renderPl(); }
 function renderPl(){
   const p = getPl(plId); if(!p) return;
   const c = $('#plCover'); c.className = 'cover ' + p.type;
-  c.innerHTML = `${p.items[0] ? thImg(p.items[0].id) : ''}<div class="tl"><button class="round" id="plBack"><span class="flip">←</span></button><button class="pill" id="plEdit">✏️ ${t('edit')}</button></div>
-    <h2><small>${p.type === 'shorts' ? '▮' : '▬'} ${t(p.type === 'shorts' ? 'type_shorts' : 'type_videos')} · ${p.items.length}</small>${esc(p.name)}</h2>`;
+  const mine = isMine(p.id);
+  c.innerHTML = `${p.items[0] ? thImg(p.items[0].id) : ''}<div class="tl"><button class="round" id="plBack"><span class="flip">←</span></button>
+      ${mine ? `<button class="pill" id="plEdit">✏️ ${t('edit')}</button>` : `<button class="pill" id="plCopy">${t('save_copy')}</button>`}</div>
+    <h2><small>${p.type === 'shorts' ? '▮' : '▬'} ${t(p.type === 'shorts' ? 'type_shorts' : 'type_videos')} · ${p.items.length}${mine ? (p.isPublic ? ' · ' + t('public_badge') : '') : ' · ' + esc(t('by', { name:p.by }))}</small>${esc(p.name)}</h2>`;
   $('#plBack').onclick = () => history.back();
-  $('#plEdit').onclick = openEdit;
+  if(mine) $('#plEdit').onclick = openEdit;
+  else $('#plCopy').onclick = () => {
+    const n = newPlaylist(p.name, p.type); n.items = p.items.map(i => ({ id:i.id, title:i.title || '' })); n.shuffle = p.shuffle !== false;
+    touch(n.id, 100); toast(t('copied'), 3000, { label:t('open'), fn:() => { show('home'); openPl(n.id); } });
+  };
   $('#plPlay').disabled = !p.items.length;
   const sh = p.shuffle !== false;
   $('#plShuf').classList.toggle('on', sh); $('#plShufNote').textContent = t(sh ? 'shuffle_on' : 'shuffle_off');
@@ -942,11 +993,17 @@ function openEdit(){ show('edit'); renderEdit(); }
 function renderEdit(){
   const p = getPl(plId); if(!p) return;
   if(document.activeElement !== $('#edName')) $('#edName').value = p.name;
+  $$('#edVis [data-vis]').forEach(b => b.classList.toggle('on', (b.dataset.vis === '1') === !!p.isPublic));
   $('#edList').innerHTML = p.items.map((it,i) => `<div class="vrow ${p.type}" data-i="${i}"><span class="handle" data-h="${i}">≡</span><span class="th ${p.type}">${thImg(it.id)}</span>
     <span class="tx"><b>${esc(titleOf(it))}</b></span><button class="rm" data-rm="${i}" aria-label="Remove">✕</button></div>`).join('');
 }
 $('#edName').oninput = e => { const p = getPl(plId); p.name = e.target.value.trim() || t(p.type === 'shorts' ? 'def_shorts' : 'def_videos'); touch(p.id, 1200); };
 $('#edDone').onclick = () => history.back();
+$('#edVis').onclick = e => {
+  const b = e.target.closest('[data-vis]'); if(!b) return;
+  const p = getPl(plId), on = b.dataset.vis === '1'; if(!!p.isPublic === on) return;
+  p.isPublic = on; touch(p.id, 100); renderEdit(); toast(t(on ? 'made_public' : 'made_private'), 2600);
+};
 $('#edAdd').onclick = () => openAddSheet({ target:plId });
 $('#edDelete').onclick = () => {
   const p = getPl(plId);
@@ -1434,7 +1491,7 @@ async function loadAccount(){
   }catch(e){}
 }
 function resetLocal(){
-  Object.assign(db, { playlists:[], kids:null, lock:null, pinHash:null, pinDirty:false, synced:false, cont:null, lastShareTo:null, userId:auth ? auth.uid : null });
+  Object.assign(db, { playlists:[], publicLists:[], homeTab:'mine', kids:null, lock:null, pinHash:null, pinDirty:false, synced:false, cont:null, lastShareTo:null, userId:auth ? auth.uid : null });
   dirty.clear(); gone.clear(); save();
 }
 function signOut(expired){
@@ -1470,7 +1527,7 @@ $('#loginForm').onsubmit = async e => {
     if(db.userId !== auth.uid) resetLocal();
     $('#lgPass').value = '';
     show('home', false); history.replaceState({ screen:'home' }, '');
-    await loadAccount(); await pull();
+    await loadAccount(); await pull(); loadPublic();
     afterReady();
   }catch(err){
     say({ wrong:'err_wrong', taken:'err_taken', badname:'err_badname', badpw:'err_pw', net:'err_net' }[err.message] || 'err_other');
@@ -1494,6 +1551,41 @@ function afterReady(){
     return;
   }
   maybeTour();
+}
+
+/* ================= INSTALL POP-UP (now and then; mostly Android) =================
+   Android/Chrome gives us a real Install button. iPhone can't, so it shows the two taps to do it.
+   Shown on Home after the first minute, then at most every 3 days, up to 5 times, never once installed. */
+let deferredInstall = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+addEventListener('appinstalled', () => { db.install = { ...(db.install || {}), never:true }; save(); deferredInstall = null; toast(t('inst_ok'), 3500); });
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(navigator.userAgent);
+const canInstall = () => !isStandalone() && (deferredInstall || isIOS || isAndroid);
+function installCheck(){
+  if(!auth || screen !== 'home' || tourStep >= 0 || $('#backdrop').classList.contains('on') || (db.kids && db.kids.active) || !canInstall()) return;
+  const I = db.install || (db.install = {}), now = Date.now();
+  if(I.never) return;
+  if(!I.first){ I.first = now; save(); return; }
+  if(I.last ? now - I.last < 3*864e5 : now - I.first < 60e3) return;
+  I.last = now; I.count = (I.count || 0) + 1; if(I.count >= 5) I.never = true; save();
+  installSheet();
+}
+setInterval(installCheck, 10000);
+function installSheet(){
+  const how = deferredInstall ? '' : `<div class="running" style="text-align:start"><b style="font-size:17px">${t(isIOS ? 'inst_ios' : 'inst_android')}</b></div>`;
+  openSheet(`<div class="logo" style="width:72px;height:72px;font-size:32px;border-radius:22px">▶</div>
+    <h2 style="text-align:center">${t('inst_t')}</h2><p class="m" style="text-align:center">${t('inst_b')}</p>${how}
+    ${deferredInstall ? `<button class="btn primary wide" id="inGo">📲 ${t('inst_go')}</button>` : ''}
+    <div class="row2"><button class="btn ghost" id="inLater">${t('inst_later')}</button></div>
+    <button class="link center" id="inNever" style="color:var(--mute)">${t('inst_never')}</button>`);
+  const g = $('#inGo'); if(g) g.onclick = async () => {
+    closeSheet(); const ev = deferredInstall; deferredInstall = null;
+    try{ ev.prompt(); const c = await ev.userChoice; if(c && c.outcome === 'accepted'){ db.install.never = true; save(); } }catch(e){}
+  };
+  $('#inLater').onclick = closeSheet;
+  $('#inNever').onclick = () => { db.install = { ...(db.install || {}), never:true }; save(); closeSheet(); };
 }
 
 /* ================= THEME ================= */
@@ -1522,7 +1614,7 @@ else {
     const p = getPl(db.kids.plId);
     if(p && p.items.length) openPlayer(p.id); else { db.kids = null; save(); }
   }
-  loadAccount().finally(() => pull().finally(afterReady));
+  loadAccount().finally(() => pull().finally(afterReady)); loadPublic();
 }
 lockTick(); setInterval(lockTick, 1000);
 if('serviceWorker' in navigator && location.protocol === 'https:')
