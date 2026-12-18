@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1C2454" id="themeColor">
-<title>Calm Player</title>
+<title>Youth Player</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Calm Player">
+<meta name="apple-mobile-web-app-title" content="Youth Player">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
@@ -455,7 +455,7 @@ textarea.input{min-height:96px;resize:none}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ================= Calm Player =================
+/* ================= Youth Player =================
    Playlists live in Supabase ("First Project", table player_playlists), private per account.
    This device keeps a copy so the app opens fast and survives short drops in the connection.
    Per-device settings: language, theme, Kids mode, auto-lock timer, Shorts auto-next. */
@@ -467,7 +467,7 @@ const SB_KEY = "sb_publishable_9YylflVQca-62NHsBKSTeA_GY896nj3";
 /* ================= LANGUAGES (Arabic is the default) ================= */
 const STR = {
  en: {
-  appName:'Calm Player', tagline:'Your own private playlists.', signin:'Sign in', signup:'Create account', username:'Username', password:'Password',
+  appName:'Youth Player', tagline:'Your own private playlists.', signin:'Sign in', signup:'Create account', username:'Username', password:'Password',
   login_note:"No email needed. Keep your password safe — it can't be reset by email.",
   err_wrong:'Wrong username or password', err_taken:'That username is already taken', err_badname:'That username is not allowed',
   err_shortname:'Username needs at least 2 letters', err_pw:'Password needs at least 6 characters', err_net:"Can't connect — check your internet", err_other:'Something went wrong',
@@ -508,7 +508,7 @@ const STR = {
   times_up:"Time's up!", times_up_t:'Great watching. Time to rest your eyes and move your body.', unlock_btn:'🔒 Grown-up: unlock',
   unlocked:'Unlocked', more10:'＋ 10 more minutes', end_timer:'End the timer', relogin:'Please sign in again',
   no_link_share:"That share didn't include a YouTube link",
-  tour1_t:'Welcome to Calm Player!', tour1:'Only the videos you choose — no suggestions, no endless scrolling. Here is a quick tour.',
+  tour1_t:'Welcome to Youth Player!', tour1:'Only the videos you choose — no suggestions, no endless scrolling. Here is a quick tour.',
   tour2_t:'Your playlists', tour2:'We added two examples for you. Tap a playlist to open it, play it or edit it.',
   tour3_t:'Add videos here', tour3:'In YouTube tap Share → Copy link, then tap ＋ Add. One more tap and it is in your playlist.',
   tour4_t:'Your account', tour4:'Switch language, choose a light or dark look, or log out.',
@@ -516,7 +516,7 @@ const STR = {
   tour_go:"Let's go!", open:'Open'
  },
  ar: {
-  appName:'المشغّل الهادئ', tagline:'قوائم تشغيلك الخاصة بك.', signin:'تسجيل الدخول', signup:'إنشاء حساب', username:'اسم المستخدم', password:'كلمة المرور',
+  appName:'مشغّل الشباب', tagline:'قوائم تشغيلك الخاصة بك.', signin:'تسجيل الدخول', signup:'إنشاء حساب', username:'اسم المستخدم', password:'كلمة المرور',
   login_note:'لا حاجة لبريد إلكتروني. احتفظ بكلمة المرور في مكان آمن، فلا يمكن استعادتها عبر البريد.',
   err_wrong:'اسم المستخدم أو كلمة المرور غير صحيحة', err_taken:'اسم المستخدم هذا مأخوذ', err_badname:'اسم المستخدم هذا غير مسموح',
   err_shortname:'اسم المستخدم يحتاج حرفين على الأقل', err_pw:'كلمة المرور تحتاج ٦ أحرف على الأقل', err_net:'تعذّر الاتصال — تحقّق من الإنترنت', err_other:'حدث خطأ ما',
@@ -557,7 +557,7 @@ const STR = {
   times_up:'انتهى الوقت!', times_up_t:'مشاهدة رائعة! حان وقت إراحة عينيك وتحريك جسمك.', unlock_btn:'🔒 للكبار: فتح القفل',
   unlocked:'تم فتح القفل', more10:'＋ ١٠ دقائق إضافية', end_timer:'إنهاء المؤقّت', relogin:'يرجى تسجيل الدخول مرة أخرى',
   no_link_share:'لم تتضمّن المشاركة رابط يوتيوب',
-  tour1_t:'أهلاً بك في المشغّل الهادئ!', tour1:'فقط الفيديوهات التي تختارها — بلا اقتراحات ولا تمرير لا ينتهي. إليك جولة سريعة.',
+  tour1_t:'أهلاً بك في مشغّل الشباب!', tour1:'فقط الفيديوهات التي تختارها — بلا اقتراحات ولا تمرير لا ينتهي. إليك جولة سريعة.',
   tour2_t:'قوائمك', tour2:'أضفنا لك قائمتين كمثال. اضغط على أي قائمة لفتحها أو تشغيلها أو تعديلها.',
   tour3_t:'أضف الفيديوهات من هنا', tour3:'في يوتيوب اضغط مشاركة ← نسخ الرابط، ثم اضغط ＋ إضافة. ضغطة أخرى ويصبح في قائمتك.',
   tour4_t:'حسابك', tour4:'غيّر اللغة، واختر المظهر الفاتح أو الداكن، أو سجّل الخروج.',
