@@ -296,12 +296,87 @@ h1{font-size:30px;font-weight:700;background:linear-gradient(90deg,var(--teal),v
 #player.kidson .p-ctl button.main{background:linear-gradient(180deg,#FF8FC4,#F0468C);color:#fff}
 #lockBtn,#timeLeft{background:var(--soft-pill);color:var(--ink)}
 #lockBtn .ring{background:var(--teal)}
+
+/* ---- player: 2-button bar, full screen, controls & settings sheets ---- */
+.p-bar{display:flex;gap:12px;padding-top:12px;max-width:560px;width:100%;margin:0 auto}
+.p-bar .btn{flex:1;min-height:62px;font-size:19px}
+#ctlBtn{background:var(--grad-primary);color:#fff;box-shadow:var(--glow-p),inset 0 2px 0 rgba(255,255,255,.35)}
+#player.shorts #ctlBtn{background:var(--grad-shorts);box-shadow:var(--glow-s),inset 0 2px 0 rgba(255,255,255,.35)}
+#setBtn{background:var(--grad-purple);color:#fff;box-shadow:0 8px 20px rgba(116,69,232,.35),inset 0 2px 0 rgba(255,255,255,.3)}
+#player.kidson #setBtn::after{content:" 🔒";font-size:15px}
+#player.kidson #ctlBtn{background:var(--grad-sun);color:#3A2600}
+.timer-pill{display:none!important}.timer-pill.on{display:inline-flex!important}
+#player.full{padding:0;background:#000}
+#player.full .p-top,#player.full .p-info,#player.full .p-bar{display:none}
+#player.full #frameWrap{border-radius:0;box-shadow:none;border:0!important}
+#player.full.shorts #frameWrap{height:100dvh;max-height:100dvh}
+#player.full.videos #frameWrap{width:min(100vw,calc(100dvh*16/9));max-width:none}
+#fsExit{position:fixed;top:calc(12px + var(--safe-t));left:12px;z-index:9;display:none;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:18px}
+#player.full #fsExit{display:grid;place-items:center}
+.sheet{max-height:92dvh;overflow:auto}
+.sheet .chips{margin-bottom:14px}
+.chip{min-height:44px}
+.c-row{display:flex;justify-content:center;align-items:center;gap:20px;margin:6px 0 8px}
+.c-btn{width:66px;height:66px;border-radius:50%;background:var(--card);border:1.5px solid var(--glass-line);font-size:24px;display:grid;place-items:center;color:var(--ink)}
+.c-btn.main{width:86px;height:86px;background:var(--grad-primary);color:#fff;border:0;font-size:32px;box-shadow:var(--glow-p),inset 0 3px 0 rgba(255,255,255,.35)}
+.c-btn[disabled]{opacity:.3}
+.sheet p.c-now{text-align:center;font-weight:700;margin:0 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.c-list{margin-top:12px;max-height:32vh;overflow:auto}
+.c-list b{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.c-list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 2px;border-top:1px solid var(--line);font-weight:600;color:var(--ink)}
+.c-list button.cur{color:var(--teal);font-weight:800}
+.c-list img{width:52px;height:30px;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--glass-line);margin-bottom:14px}
+.set-row small{display:block;color:var(--mute);font-weight:600;font-size:13px;margin-top:2px}
+.toggle{min-width:66px;min-height:44px;border-radius:999px;background:var(--line);font-weight:800;color:var(--mute);flex:none}
+.toggle.on{background:var(--grad-purple);color:#fff}
+.set-h{font-weight:800;margin:4px 0 8px}.set-h span{color:var(--teal);font-weight:700}
+/* PIN pad */
+.pin-dots{display:flex;justify-content:center;gap:16px;margin:10px 0 8px}
+.pin-dots i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--purple)}
+.pin-dots i.f{background:var(--purple)}
+.sheet p.pin-msg{text-align:center;color:var(--coral);font-weight:700;min-height:22px;margin:0 0 8px}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto 10px}
+.pin-pad button{height:62px;border-radius:18px;background:var(--card);border:1.5px solid var(--glass-line);font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)}
+.pin-pad button:active{transform:scale(.95)}
+.pin-shake{animation:pinshake .3s}
+@keyframes pinshake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+/* lock screen */
+#lockScreen{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:var(--kids-bg);padding:24px;text-align:center;color:var(--ink)}
+#lockScreen.on{display:flex}
+#lockScreen h2{font-family:Fredoka,sans-serif;font-size:32px;margin:8px 0}
+#lockScreen p{color:var(--mute);font-weight:700;max-width:320px;margin:0 auto 24px}
+/* login */
+.login-wrap{padding-top:calc(48px + var(--safe-t))}
+.login-logo{width:86px;height:86px;border-radius:28px;background:var(--grad-primary);color:#fff;display:grid;place-items:center;font-size:40px;margin:0 auto 14px;box-shadow:var(--glow-p),inset 0 3px 0 rgba(255,255,255,.35)}
+#login h1,#login .sub{text-align:center}
+.seg{justify-content:center;margin-bottom:18px}
+#lgMsg{background:var(--coral-soft)}
+.acct{align-items:center;flex-wrap:wrap}
+.acct-name{color:var(--mute);font-weight:800;font-size:14px;margin-right:4px}
 </style>
 </head>
 <body>
 
+<!-- ============ LOGIN ============ -->
+<section class="screen" id="login">
+  <div class="wrap login-wrap">
+    <div class="login-logo">▶</div>
+    <h1>Calm Player</h1>
+    <p class="sub">Your own private playlists.</p>
+    <div class="chips seg"><button class="chip on" data-mode="in">Sign in</button><button class="chip" data-mode="up">Create account</button></div>
+    <form id="loginForm" autocomplete="on">
+      <label class="field"><span>Username</span><input class="input" id="lgUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></label>
+      <label class="field"><span>Password</span><input class="input" id="lgPass" type="password" autocomplete="current-password" maxlength="72"></label>
+      <p class="msg" id="lgMsg"></p>
+      <button class="btn primary big" id="lgGo" type="submit" style="margin-top:12px">Sign in</button>
+    </form>
+    <p class="hint" style="text-align:center;margin-top:14px">No email needed. Keep your password safe — it can't be reset by email.</p>
+  </div>
+</section>
+
 <!-- ============ HOME ============ -->
-<section class="screen on" id="home">
+<section class="screen" id="home">
   <div class="wrap">
     <h1>Calm Player</h1>
     <p class="sub">Your playlists. One tap to play.</p>
@@ -310,7 +385,7 @@ h1{font-size:30px;font-weight:700;background:linear-gradient(90deg,var(--teal),v
     <button class="btn ghost big" id="clipBtn" style="margin-top:10px">📋 Add copied link</button>
     <p class="hint" style="text-align:center">In YouTube tap <b>Share → Copy link</b>, then tap the button above.</p>
     <span class="sync"></span>
-    <div class="foot"><button class="theme-btn" id="themeBtn"></button></div>
+    <div class="foot acct"><span class="acct-name" id="acctName"></span><button class="theme-btn" id="logoutBtn">Log out</button><button class="theme-btn" id="themeBtn"></button></div>
   </div>
 </section>
 
@@ -349,12 +424,8 @@ h1{font-size:30px;font-weight:700;background:linear-gradient(90deg,var(--teal),v
 <section id="player" class="videos">
   <div class="p-top">
     <button class="icon-btn norm-only" id="pBack" aria-label="Back to playlists">←</button>
-    <button class="pill kids-only" id="lockBtn" aria-label="Hold for 3 seconds to exit Kids mode"><i class="ring"></i><span id="lockTxt">🔒 Hold to exit</span></button>
     <div class="grow" id="pName"></div>
-    <span class="pill kids-only" id="timeLeft"></span>
-    <button class="pill norm-only" id="shufBtn" aria-label="Shuffle or play in order"></button>
-    <button class="pill norm-only" id="autoBtn" style="display:none">Auto</button>
-    <button class="pill norm-only" id="kidsBtn">🧸 Kids</button>
+    <span class="pill timer-pill" id="timeLeft"></span>
   </div>
 
   <div id="stage">
@@ -365,33 +436,31 @@ h1{font-size:30px;font-weight:700;background:linear-gradient(90deg,var(--teal),v
       <div class="flash" id="flash"></div>
       <div class="swipe-hint" id="swipeHint">↑ Swipe up for next</div>
       <button class="pill" id="soundChip">🔇 Tap for sound</button>
-
       <div class="overlay" id="tapStart">
         <button class="round" id="tapStartBtn" aria-label="Play">▶</button>
         <p>Tap to start</p>
       </div>
-
       <div class="overlay" id="endCard"></div>
-
-      <div class="overlay" id="breakCard">
-        <div style="font-size:54px">🌈</div>
-        <h3>Break time!</h3>
-        <p>Great watching. Time to rest your eyes and move your body.</p>
-        <p style="font-size:13px">Grown-ups: hold <b>🔒 Hold to exit</b> at the top for 3 seconds.</p>
-      </div>
     </div>
   </div>
+  <button id="fsExit" aria-label="Exit full screen">✕</button>
 
-  <div class="p-info">
-    <p class="p-title" id="pTitle"></p>
-    <div class="p-ctl">
-      <button id="prevBtn" aria-label="Previous">⏮</button>
-      <button class="main" id="playBtn" aria-label="Play or pause">▶</button>
-      <button id="nextBtn" aria-label="Next">⏭</button>
-    </div>
-    <div class="upnext" id="upnext"></div>
+  <div class="p-info"><p class="p-title" id="pTitle"></p></div>
+  <div class="p-bar">
+    <button class="btn big" id="ctlBtn">🎛 Controls</button>
+    <button class="btn big" id="setBtn">⚙️ Settings</button>
   </div>
 </section>
+
+<!-- Auto-lock: "Stop watching" screen -->
+<div id="lockScreen">
+  <div>
+    <div style="font-size:64px">🌈</div>
+    <h2>Time's up!</h2>
+    <p>Great watching. Time to rest your eyes and move your body.</p>
+    <button class="btn ghost" id="lockUnlock">🔒 Grown-up: unlock</button>
+  </div>
+</div>
 
 <div class="backdrop" id="backdrop"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -406,9 +475,8 @@ const KEY = 'calmplayer.v2';
 const SB_URL = "https://bhfgwlkzkbwcwyoypwhy.supabase.co";
 const SB_KEY = "sb_publishable_9YylflVQca-62NHsBKSTeA_GY896nj3";
 const TABLE = `${SB_URL}/rest/v1/player_playlists`;
-const HDR = { apikey: SB_KEY, 'Content-Type': 'application/json' };
 
-let db = { theme: "auto", playlists: [], kids: null, autoNext: true, hintSeen: false, dirty: [], gone: [], synced: false };
+let db = { theme: "auto", userId: null, lock: null, lockAction: 'kids', pinHash: null, pinDirty: false, playlists: [], kids: null, autoNext: true, hintSeen: false, dirty: [], gone: [], synced: false };
 function load(){
   try{ const r = localStorage.getItem(KEY); if(r) db = Object.assign(db, JSON.parse(r)); }catch(e){}
   if(!Array.isArray(db.playlists)) db.playlists = [];
@@ -429,22 +497,28 @@ function setSync(s){
 }
 function scheduleSync(ms=700){ clearTimeout(syncT); syncT = setTimeout(syncNow, ms); }
 const toRow = p => ({ id:p.id, name:(p.name||'Playlist').slice(0,80), type:p.type,
-  items:p.items.map(i => ({ id:i.id, title:i.title||'' })), last_index:p.last||0, shuffle:p.shuffle!==false, created_at:p.created });
+  items:p.items.map(i => ({ id:i.id, title:i.title||'' })), last_index:p.last||0, shuffle:p.shuffle!==false, created_at:p.created, owner:auth.uid });
 async function syncNow(){
   if(syncing){ scheduleSync(600); return; }
-  if(!dirty.size && !gone.size){ setSync('saved'); return; }
+  if(!auth) return;
+  if(!dirty.size && !gone.size && !db.pinDirty){ setSync('saved'); return; }
   syncing = true; setSync('saving');
   const delIds = [...gone], upIds = [...dirty];
   gone.clear(); dirty.clear();
   try{
     if(delIds.length){
-      const r = await fetch(`${TABLE}?id=in.(${delIds.join(',')})`, { method:'DELETE', headers:HDR });
+      const r = await api(`/rest/v1/player_playlists?id=in.(${delIds.join(',')})`, { method:'DELETE' });
       if(!r.ok) throw new Error('delete');
     }
     const rows = upIds.map(getPl).filter(Boolean).map(toRow);
     if(rows.length){
-      const r = await fetch(TABLE, { method:'POST', headers:{ ...HDR, Prefer:'resolution=merge-duplicates,return=minimal' }, body:JSON.stringify(rows) });
+      const r = await api('/rest/v1/player_playlists', { method:'POST', headers:{ Prefer:'resolution=merge-duplicates,return=minimal' }, body:JSON.stringify(rows) });
       if(!r.ok) throw new Error('save');
+    }
+    if(db.pinDirty){
+      const r = await api(`/rest/v1/player_accounts?user_id=eq.${auth.uid}`, { method:'PATCH', body:JSON.stringify({ pin_hash: db.pinHash }) });
+      if(!r.ok) throw new Error('pin');
+      db.pinDirty = false;
     }
     save(); setSync(dirty.size || gone.size ? 'saving' : 'saved');
     if(dirty.size || gone.size) scheduleSync(300);
@@ -454,9 +528,10 @@ async function syncNow(){
   }finally{ syncing = false; }
 }
 async function pull(){
+  if(!auth) return;
   if(!db.synced) setSync('loading');
   try{
-    const r = await fetch(`${TABLE}?select=id,name,type,items,last_index,shuffle,created_at&order=created_at.desc`, { headers:HDR });
+    const r = await api('/rest/v1/player_playlists?select=id,name,type,items,last_index,shuffle,created_at&order=created_at.desc');
     if(!r.ok) throw new Error('load');
     const rows = await r.json();
     const local = new Map(db.playlists.map(p => [p.id, p]));
@@ -471,6 +546,7 @@ async function pull(){
     if(screen==='home') renderHome();
     if(screen==='editor'){ if(getPl(edId)) renderEditor(); else show('home'); }
     if(screen==='player' && P.pl){ const np = getPl(P.pl.id); if(np){ const cur = curItem() && curItem().id; P.pl = np; if(np.items.length && P.order.length !== np.items.length) makeOrder(cur); if(np.items.length) renderInfo(); } }
+    if(syncState==='saved' && (dirty.size || gone.size || db.pinDirty)) scheduleSync(100);
   }catch(e){ setSync('offline'); if(!db.synced && screen==='home') renderHome(); }
 }
 addEventListener('online', () => { scheduleSync(100); });
@@ -485,10 +561,11 @@ let toastT;
 function toast(t, ms=2200){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'), ms); }
 
 function openSheet(html, closable=true){
+  if(typeof P !== 'undefined') P.ctlOpen = false;
   $('#sheet').innerHTML = html; const b=$('#backdrop'); b.classList.add('on');
   b.onclick = e => { if(closable && e.target===b) closeSheet(); };
 }
-function closeSheet(){ $('#backdrop').classList.remove('on'); }
+function closeSheet(){ $('#backdrop').classList.remove('on'); if(typeof P !== 'undefined') P.ctlOpen = false; }
 function confirmBox(title, text, okLabel, onOk){
   openSheet(`<h2>${esc(title)}</h2><p>${esc(text)}</p>
     <div class="row"><button class="btn ghost" id="cNo">Cancel</button><button class="btn primary" id="cOk" style="background:var(--coral)">${esc(okLabel)}</button></div>`);
@@ -508,6 +585,7 @@ function show(name, push=true){
   window.scrollTo(0,0);
 }
 addEventListener('popstate', e => {
+  if(!auth){ show('login', false); return; }
   if(db.kids && db.kids.active && screen==='player'){ history.pushState({screen:'player'}, ''); return; }
   closeSheet();
   show((e.state && e.state.screen) || 'home', false);
@@ -549,6 +627,7 @@ async function fetchTitle(plId, vid){
 /* ---------- HOME ---------- */
 function renderHome(){
   const L = $('#plList');
+  $('#acctName').textContent = auth ? '👤 ' + auth.username : '';
   if(!db.playlists.length && !db.synced){
     L.innerHTML = syncState==='offline'
       ? `<div class="empty"><b>Can't reach your playlists</b>Check your internet, then reopen the app.</div>`
@@ -685,13 +764,13 @@ $('#edBack').onclick = () => history.back();
 $('#edPlay').onclick = () => openPlayer(edId, true);
 $('#edDelete').onclick = () => {
   const p = getPl(edId);
-  confirmBox('Delete playlist?', `"${p.name}" will be removed from this device.`, 'Delete', () => {
+  confirmBox('Delete playlist?', `"${p.name}" will be deleted from your account.`, 'Delete', () => {
     db.playlists = db.playlists.filter(x => x.id !== edId); dirty.delete(edId); gone.add(edId); save(); scheduleSync(100); show('home');
   });
 };
 
 /* ---------- MODULE 2: PLAYER ---------- */
-const P = { pl:null, idx:0, yt:null, kids:false, playing:false, tick:null, countdown:null, needSound:false };
+const P = { order:[], ctlOpen:false, full:false, pl:null, idx:0, yt:null, kids:false, playing:false, tick:null, countdown:null, needSound:false };
 let apiQueue = [], apiLoading = false;
 function withYT(cb){
   if(window.YT && YT.Player) return cb();
@@ -725,32 +804,22 @@ function makeOrder(keepId, avoidFirstId){
     P.idx = k >= 0 ? k : Math.min(P.pl.last || 0, n-1);
   }
 }
-function renderShuf(){ const on = P.pl && P.pl.shuffle !== false; const b = $('#shufBtn'); b.textContent = on ? '🔀 Shuffle' : '➡️ In order'; b.classList.toggle('on', on); }
-$('#shufBtn').onclick = () => {
-  const cur = curItem() && curItem().id;
-  P.pl.shuffle = P.pl.shuffle === false; touch(P.pl.id);
-  makeOrder(cur); renderShuf(); renderInfo();
-  toast(P.pl.shuffle ? 'Shuffle on: videos play in a random order' : 'In order: videos play from first to last');
-};
-
 function openPlayer(plId, fromStart=false){
   const p = getPl(plId); if(!p || !p.items.length) return;
-  P.pl = p; if(fromStart) p.last = 0; makeOrder();
+  P.pl = p; if(fromStart) p.last = 0; makeOrder(); db.lastPl = p.id; save();
   P.kids = !!(db.kids && db.kids.active && db.kids.plId===plId);
   const el = $('#player');
   el.classList.remove('videos','shorts'); el.classList.add(p.type);
   el.classList.toggle('kidson', P.kids);
   $('#pName').textContent = p.name;
-  $('#autoBtn').style.display = p.type==='shorts' ? '' : 'none';
-  renderAuto(); renderShuf();
   hideOverlays();
   $('#swipeHint').classList.toggle('on', p.type==='shorts' && !db.hintSeen);
   show('player');
   buildPlayer(0);
-  renderInfo();
-  startTick();
+  renderInfo(); renderTimer();
 }
 function closePlayer(){
+  exitFull();
   clearInterval(P.tick); clearInterval(P.countdown);
   if(P.yt){ try{ P.yt.destroy(); }catch(e){} P.yt = null; }
   $('#frame').innerHTML = ''; P.playing = false;
@@ -784,13 +853,13 @@ function onStateChange(e){
     if(P.kids) P.yt.setVolume(60);
   } else if(e.data === S.PAUSED || e.data === S.ENDED){ P.playing = false; }
   if(e.data === S.ENDED) onEnded();
-  $('#playBtn').textContent = P.playing ? '⏸' : '▶';
+  const cb = P.ctlOpen && $('#cPlay'); if(cb) cb.textContent = P.playing ? '⏸' : '▶';
 }
 function onError(e){
   toast("This video can't play here — skipping", 2000);
   setTimeout(() => { if(P.idx < P.order.length-1) go(P.idx+1, 'up'); else showEnd(); }, 1500);
 }
-const isBlocked = () => $('#breakCard').classList.contains('on') || $('#endCard').classList.contains('on');
+const isBlocked = () => $('#lockScreen').classList.contains('on') || $('#endCard').classList.contains('on');
 
 $('#tapStartBtn').onclick = () => {
   $('#tapStart').classList.remove('on');
@@ -827,31 +896,6 @@ function togglePlay(){
 }
 let flashT;
 function flash(c){ const f=$('#flash'); f.textContent=c; f.classList.add('on'); clearTimeout(flashT); flashT=setTimeout(()=>f.classList.remove('on'),500); }
-
-function renderInfo(){
-  const p = P.pl, it = curItem(), n = p.items.length;
-  $('#pTitle').textContent = titleOf(it);
-  $('#counter').textContent = `${P.idx+1} / ${n}`;
-  $('#prevBtn').disabled = P.idx === 0;
-  $('#nextBtn').disabled = P.idx === n-1;
-  $('#playBtn').textContent = P.playing ? '⏸' : '▶';
-  const up = $('#upnext');
-  const nx = itemAt(P.idx+1);
-  const open = up.classList.contains('open');
-  up.innerHTML = `
-    <b>${nx ? 'Up next' : 'Last video'}</b>
-    <div class="next-line"><span>${nx ? esc(titleOf(nx)) : 'You are on the last one'}</span>
-      <button class="link" id="allBtn">${open ? 'Hide' : `All ${n}`}</button></div>
-    <div class="all">${P.order.map((ii,pos) => { const x = p.items[ii]; return `<button data-go="${pos}" class="${pos===P.idx?'cur':''}"><img src="${thumb(x.id)}" alt="" loading="lazy">${pos+1}. ${esc(titleOf(x))}</button>`; }).join('')}</div>`;
-}
-$('#upnext').onclick = e => {
-  if(e.target.closest('#allBtn')){ $('#upnext').classList.toggle('open'); renderInfo(); return; }
-  const b = e.target.closest('[data-go]'); if(b) go(+b.dataset.go, +b.dataset.go > P.idx ? 'up' : 'down');
-};
-$('#prevBtn').onclick = () => go(P.idx-1, 'down');
-$('#nextBtn').onclick = () => go(P.idx+1, 'up');
-$('#playBtn').onclick = togglePlay;
-$('#pBack').onclick = () => history.back();
 
 function onEnded(){
   const shorts = P.pl.type === 'shorts';
@@ -912,103 +956,288 @@ function showEnd(){
   });
 })();
 
-/* Shorts auto-next toggle */
-function renderAuto(){ const b=$('#autoBtn'); b.textContent = db.autoNext ? '⇣ Auto' : '↻ Loop'; b.classList.toggle('on', db.autoNext); }
-$('#autoBtn').onclick = () => { db.autoNext = !db.autoNext; save(); renderAuto(); toast(db.autoNext ? 'Goes to the next Short when one ends' : 'Each Short repeats until you swipe'); };
+/* ---------- PLAYER: 2 buttons — Video controls + Settings ---------- */
+function renderInfo(){
+  const it = curItem(); if(!it) return;
+  $('#pTitle').textContent = titleOf(it);
+  $('#counter').textContent = `${P.idx+1} / ${P.order.length}`;
+  if(P.ctlOpen) renderControls();
+}
+function renderControls(){
+  const p = P.pl, n = P.order.length, nx = itemAt(P.idx+1);
+  openSheet(`<h2>🎛 Video controls</h2>
+    <div class="c-row">
+      <button class="c-btn" id="cPrev" aria-label="Previous" ${P.idx===0?'disabled':''}>⏮</button>
+      <button class="c-btn main" id="cPlay" aria-label="Play or pause">${P.playing?'⏸':'▶'}</button>
+      <button class="c-btn" id="cNext" aria-label="Next" ${P.idx>=n-1?'disabled':''}>⏭</button>
+    </div>
+    <p class="c-now">${P.idx+1} of ${n}${P.kids ? '' : ' · ' + esc(titleOf(curItem()))}</p>
+    <button class="btn ghost big" id="cFull">⛶ Full screen</button>
+    ${P.kids ? '' : `<div class="c-list"><b>${nx ? 'Up next' : 'Last video'}</b>${P.order.map((ii,pos) => { const x = p.items[ii];
+      return `<button data-go="${pos}" class="${pos===P.idx?'cur':''}"><img src="${thumb(x.id)}" alt="" loading="lazy">${pos+1}. ${esc(titleOf(x))}</button>`; }).join('')}</div>`}
+    <div class="row"><button class="btn primary" id="cDone">Done</button></div>`);
+  P.ctlOpen = true;
+  $('#cPrev').onclick = () => go(P.idx-1, 'down');
+  $('#cNext').onclick = () => go(P.idx+1, 'up');
+  $('#cPlay').onclick = togglePlay;
+  $('#cFull').onclick = () => { closeSheet(); enterFull(); };
+  $('#cDone').onclick = closeSheet;
+  $('#sheet').querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go, +b.dataset.go > P.idx ? 'up' : 'down'));
+  const cur = $('#sheet .c-list .cur'); if(cur) cur.scrollIntoView({ block:'nearest' });
+}
+$('#ctlBtn').onclick = renderControls;
+$('#setBtn').onclick = () => P.kids ? askPin('Enter the PIN to open Settings', renderSettings) : renderSettings();
+$('#pBack').onclick = () => history.back();
+
+/* ---------- Full screen (works for Shorts too) ----------
+   The whole player goes full screen, so swipes and taps keep working.
+   iPhone doesn't allow real full screen for web pages: there the bars are hidden and the video fills the screen. */
+function enterFull(){
+  P.full = true; $('#player').classList.add('full');
+  const el = $('#player');
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if(req){ try{ const r = req.call(el, { navigationUI:'hide' }); if(r && r.catch) r.catch(() => {}); }catch(e){} }
+  if(P.pl.type === 'videos'){ try{ screen.orientation.lock('landscape').catch(() => {}); }catch(e){} }
+}
+function exitFull(){
+  if(!P.full) return;
+  P.full = false; $('#player').classList.remove('full');
+  const fe = document.fullscreenElement || document.webkitFullscreenElement;
+  if(fe){ try{ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }catch(e){} }
+  try{ screen.orientation.unlock(); }catch(e){}
+}
+$('#fsExit').onclick = exitFull;
+['fullscreenchange','webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => {
+  if(!(document.fullscreenElement || document.webkitFullscreenElement) && P.full) exitFull();
+}));
+
+/* ---------- SETTINGS (for the parent) ---------- */
+function renderSettings(){
+  const p = P.pl, L = db.lock, shorts = p.type === 'shorts';
+  const running = L && L.at;
+  const left = running ? Math.max(0, Math.ceil((L.at - Date.now())/60000)) : 0;
+  const action = (L && L.action) || db.lockAction || 'kids';
+  openSheet(`<h2>⚙️ Settings</h2>
+    <div class="set-row"><div><b>🧸 Kids mode</b><small>Hides the exit and titles, lowers the volume. Settings need the PIN.</small></div>
+      <button class="toggle ${P.kids?'on':''}" id="sKids">${P.kids?'On':'Off'}</button></div>
+    <div class="set-h">Play order</div>
+    <div class="chips"><button class="chip ${p.shuffle!==false?'on':''}" data-sh="1">🔀 Shuffle</button><button class="chip ${p.shuffle===false?'on':''}" data-sh="0">➡️ In order</button></div>
+    ${shorts ? `<div class="set-h">When a Short ends</div>
+    <div class="chips"><button class="chip ${db.autoNext?'on':''}" data-an="1">⇣ Next Short</button><button class="chip ${!db.autoNext?'on':''}" data-an="0">↻ Repeat it</button></div>` : ''}
+    <div class="set-h">⏱ Auto-lock timer ${running ? `<span>· locks in ${left} min</span>` : ''}</div>
+    <div class="chips">${[0,5,10,15,30,45,60].map(m => `<button class="chip ${(running ? L.mins===m : m===0)?'on':''}" data-lm="${m}">${m ? m+' min' : 'Off'}</button>`).join('')}</div>
+    <div class="set-h">When the time is up</div>
+    <div class="chips"><button class="chip ${action==='kids'?'on':''}" data-la="kids">🧸 Lock into Kids mode</button><button class="chip ${action==='stop'?'on':''}" data-la="stop">✋ Stop watching</button></div>
+    <button class="btn ghost big" id="sPin">🔢 ${db.pinHash ? 'Change PIN' : 'Create PIN'}</button>
+    <div class="row"><button class="btn primary" id="sDone">Done</button></div>`);
+  $('#sDone').onclick = closeSheet;
+  $('#sKids').onclick = () => { if(P.kids){ exitKids(); renderSettings(); } else ensurePin(() => { closeSheet(); enterKids(); }); };
+  $('#sheet').querySelectorAll('[data-sh]').forEach(b => b.onclick = () => {
+    const on = b.dataset.sh === '1'; if((p.shuffle !== false) === on) return;
+    const cur = curItem() && curItem().id; p.shuffle = on; touch(p.id); makeOrder(cur); renderInfo(); renderSettings();
+  });
+  $('#sheet').querySelectorAll('[data-an]').forEach(b => b.onclick = () => { db.autoNext = b.dataset.an === '1'; save(); renderSettings(); });
+  $('#sheet').querySelectorAll('[data-la]').forEach(b => b.onclick = () => {
+    db.lockAction = b.dataset.la; if(db.lock) db.lock.action = db.lockAction; save(); renderSettings();
+  });
+  $('#sheet').querySelectorAll('[data-lm]').forEach(b => b.onclick = () => {
+    const m = +b.dataset.lm;
+    if(!m){ db.lock = null; save(); renderTimer(); renderSettings(); toast('Auto-lock timer off'); return; }
+    ensurePin(() => {
+      db.lock = { at: Date.now() + m*60000, mins: m, action: db.lockAction || 'kids' }; save(); renderTimer(); renderSettings();
+      toast(`Locks in ${m} min — ${db.lock.action==='kids' ? 'into Kids mode' : 'watching will stop'}`, 3000);
+    });
+  });
+  $('#sPin').onclick = () => db.pinHash ? askPin('Enter your current PIN', () => setPin(renderSettings)) : setPin(renderSettings);
+}
 
 /* ---------- KIDS MODE ---------- */
-$('#kidsBtn').onclick = () => {
-  let mins = 20;
-  const opts = [0,10,20,30,45];
-  const draw = () => {
-    openSheet(`<h2>🧸 Kids mode</h2>
-      <p>Hides the exit and video titles, blocks YouTube links, lowers the volume, and needs a grown-up to <b>hold the lock for 3 seconds</b> to leave.</p>
-      <div style="font-weight:800;margin-bottom:8px">Watch time limit</div>
-      <div class="chips">${opts.map(m => `<button class="chip ${m===mins?'on':''}" data-m="${m}">${m ? m+' min' : 'No limit'}</button>`).join('')}</div>
-      <div class="row"><button class="btn ghost" id="kNo">Cancel</button><button class="btn primary" id="kGo">Start Kids mode</button></div>`);
-    $('#sheet').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mins = +b.dataset.m; draw(); });
-    $('#kNo').onclick = closeSheet;
-    $('#kGo').onclick = () => { closeSheet(); enterKids(mins); };
-  };
-  draw();
-};
 function curTime(){ try{ return P.yt && P.yt.getCurrentTime ? P.yt.getCurrentTime() : 0; }catch(e){ return 0; } }
-function enterKids(mins){
-  db.kids = { active:true, plId:P.pl.id, limit: mins*60, used:0 }; save();
+function enterKids(){
+  db.kids = { active:true, plId:P.pl.id }; save();
   P.kids = true; $('#player').classList.add('kidson');
-  $('#upnext').classList.remove('open');
-  buildPlayer(curTime()); renderTime();
-  toast('Kids mode on. To exit: hold 🔒 for 3 seconds', 4000);
+  buildPlayer(curTime());
+  toast('🧸 Kids mode on. Settings now need the PIN.', 3500);
 }
 function exitKids(){
   db.kids = null; save(); P.kids = false;
-  $('#player').classList.remove('kidson'); $('#breakCard').classList.remove('on');
+  $('#player').classList.remove('kidson');
   buildPlayer(curTime()); renderInfo();
   toast('Kids mode off');
 }
-function startTick(){
-  clearInterval(P.tick);
-  renderTime();
-  let n = 0;
-  P.tick = setInterval(() => {
-    if(!P.kids || !db.kids) return;
-    if(P.playing){ db.kids.used++; if(++n % 5 === 0) save(); }
-    if(db.kids.limit && db.kids.used >= db.kids.limit && !$('#breakCard').classList.contains('on')){
-      save(); $('#breakCard').classList.add('on'); try{ P.yt.pauseVideo(); }catch(e){}
+
+/* ---------- PIN (made by the parent, saved with the account) ---------- */
+async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join(''); }
+const pinHashOf = pin => sha(`calm-pin:${auth.uid}:${pin}`);
+function pinPad(title, sub, onDone, extra=''){
+  let v = '';
+  openSheet(`<h2 style="text-align:center">${esc(title)}</h2>${sub ? `<p style="text-align:center">${esc(sub)}</p>` : ''}
+    <div class="pin-dots" id="pinDots">${'<i></i>'.repeat(4)}</div>
+    <p class="pin-msg" id="pinMsg"></p>
+    <div class="pin-pad">${[1,2,3,4,5,6,7,8,9].map(d => `<button data-d="${d}">${d}</button>`).join('')}
+      <button data-x="cancel" style="font-size:16px">Cancel</button><button data-d="0">0</button><button data-x="back">⌫</button></div>
+    ${extra}`);
+  const dots = () => $('#pinDots').querySelectorAll('i').forEach((i,k) => i.classList.toggle('f', k < v.length));
+  const fail = msg => { v = ''; dots(); $('#pinMsg').textContent = msg; const d = $('#pinDots'); d.classList.remove('pin-shake'); void d.offsetWidth; d.classList.add('pin-shake'); };
+  $('#sheet').querySelectorAll('.pin-pad button').forEach(b => b.onclick = () => {
+    if(b.dataset.x === 'cancel'){ closeSheet(); return; }
+    if(b.dataset.x === 'back'){ v = v.slice(0,-1); dots(); return; }
+    if(v.length >= 4) return;
+    v += b.dataset.d; dots(); $('#pinMsg').textContent = '';
+    if(v.length === 4) setTimeout(() => onDone(v, fail), 120);
+  });
+}
+function askPin(title, onOk){
+  if(!db.pinHash){ setPin(onOk); return; }
+  pinPad(title, '', async (pin, fail) => {
+    if(await pinHashOf(pin) === db.pinHash) onOk(); else fail('Wrong PIN — try again');
+  }, `<div style="text-align:center"><button class="link" id="pinForgot">Forgot PIN?</button></div>`);
+  $('#pinForgot').onclick = () => forgotPin(onOk);
+}
+function setPin(onOk){
+  pinPad('Create a 4-digit PIN', 'Grown-ups use it to open Settings in Kids mode and to unlock the timer.', first => {
+    pinPad('Enter the PIN again', '', async (again, fail) => {
+      if(again !== first){ fail("The PINs didn't match"); setTimeout(() => setPin(onOk), 900); return; }
+      db.pinHash = await pinHashOf(first); db.pinDirty = true; save(); scheduleSync(100);
+      toast('PIN saved'); onOk();
+    });
+  });
+}
+function forgotPin(onOk){
+  openSheet(`<h2>Forgot PIN?</h2><p>Enter the password of <b>${esc(auth.username)}</b> to make a new PIN.</p>
+    <input class="input" id="fpPass" type="password" autocomplete="current-password" placeholder="Account password">
+    <p class="pin-msg" id="fpMsg"></p>
+    <div class="row"><button class="btn ghost" id="fpNo">Cancel</button><button class="btn primary" id="fpGo">Next</button></div>`);
+  $('#fpNo').onclick = closeSheet;
+  $('#fpGo').onclick = async () => {
+    try{ await passwordLogin(auth.username, $('#fpPass').value); setPin(onOk); }
+    catch(e){ $('#fpMsg').textContent = e.message === 'wrong' ? 'Wrong password' : "Can't check right now — are you online?"; }
+  };
+  setTimeout(() => $('#fpPass').focus(), 250);
+}
+function ensurePin(cb){ db.pinHash ? cb() : setPin(cb); }
+
+/* ---------- AUTO-LOCK TIMER (per device) ----------
+   Set in Settings. When time is up it either locks into Kids mode or stops watching until the PIN is entered.
+   The end time is saved, so reloading the app doesn't reset it. */
+function renderTimer(){
+  const el = $('#timeLeft'), L = db.lock;
+  if(!L || !L.at){ el.classList.remove('on'); return; }
+  el.textContent = `⏱ ${Math.max(0, Math.ceil((L.at - Date.now())/60000))} min`; el.classList.add('on');
+}
+function lockTick(){
+  renderTimer();
+  const L = db.lock; if(!L || !L.at || Date.now() < L.at || !auth) return;
+  if(L.action === 'kids'){
+    db.lock = null; save(); renderTimer(); closeSheet();
+    if(screen === 'player' && P.pl){ if(!P.kids) enterKids(); return; }
+    const p = getPl(db.lastPl) && getPl(db.lastPl).items.length ? getPl(db.lastPl) : db.playlists.find(x => x.items.length);
+    if(p){ openPlayer(p.id); enterKids(); }
+  } else if(!$('#lockScreen').classList.contains('on')){
+    closeSheet(); exitFull(); $('#lockScreen').classList.add('on');
+    try{ P.yt && P.yt.pauseVideo(); }catch(e){}
+  }
+}
+$('#lockUnlock').onclick = () => askPin('Enter the PIN to unlock', () => {
+  openSheet(`<h2>Unlocked</h2><p>What next?</p>
+    <button class="btn primary big" id="ulMore" style="margin-bottom:10px">＋ 10 more minutes</button>
+    <button class="btn ghost big" id="ulEnd">End the timer</button>`, false);
+  const done = () => { closeSheet(); $('#lockScreen').classList.remove('on'); renderTimer(); try{ P.yt && P.yt.playVideo(); }catch(e){} };
+  $('#ulMore').onclick = () => { db.lock = { ...db.lock, at: Date.now() + 600000, mins: 10 }; save(); done(); };
+  $('#ulEnd').onclick = () => { db.lock = null; save(); done(); };
+});
+
+/* ---------- ACCOUNTS (username + password, no email) ---------- */
+const AUTH_KEY = 'calmplayer.auth';
+let auth = null; try{ auth = JSON.parse(localStorage.getItem(AUTH_KEY)); }catch(e){}
+function saveAuth(){ try{ auth ? localStorage.setItem(AUTH_KEY, JSON.stringify(auth)) : localStorage.removeItem(AUTH_KEY); }catch(e){} }
+const normName = u => String(u).normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+async function emailFor(u){ return 'u' + (await sha('calm:' + u)).slice(0, 40) + '@players.calm-player.local'; }  // must match the calm-signup function
+async function passwordLogin(username, password){
+  let r;
+  try{ r = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, { method:'POST', headers:{ apikey:SB_KEY, 'Content-Type':'application/json' },
+    body: JSON.stringify({ email: await emailFor(normName(username)), password }) }); }
+  catch(e){ throw new Error('net'); }
+  if(r.status === 400) throw new Error('wrong');
+  if(!r.ok) throw new Error('net');
+  return r.json();
+}
+function setSession(j, username){
+  auth = { access_token:j.access_token, refresh_token:j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600)*1000,
+    uid: j.user.id, username: username || (auth && auth.username) || '' };
+  saveAuth();
+}
+async function token(){
+  if(!auth) throw new Error('signedout');
+  if(Date.now() < auth.expires_at - 60000) return auth.access_token;
+  const r = await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`, { method:'POST', headers:{ apikey:SB_KEY, 'Content-Type':'application/json' },
+    body: JSON.stringify({ refresh_token: auth.refresh_token }) });
+  if(r.status === 400 || r.status === 401){ signOut(true); throw new Error('signedout'); }
+  if(!r.ok) throw new Error('net');
+  setSession(await r.json()); return auth.access_token;
+}
+async function api(path, opts={}){
+  const t = await token();
+  return fetch(SB_URL + path, { ...opts, headers:{ apikey:SB_KEY, 'Content-Type':'application/json', Authorization:'Bearer ' + t, ...(opts.headers || {}) } });
+}
+async function loadAccount(){
+  try{
+    const r = await api('/rest/v1/player_accounts?select=username,pin_hash,seeded'); if(!r.ok) return;
+    const row = (await r.json())[0]; if(!row) return;
+    auth.username = row.username; saveAuth();
+    if(!db.pinDirty) db.pinHash = row.pin_hash || null;
+    if(!row.seeded) await api('/rest/v1/rpc/calm_seed', { method:'POST', body:'{}' });
+    save(); if(screen === 'home') renderHome();
+  }catch(e){}
+}
+function resetLocal(){
+  Object.assign(db, { playlists:[], kids:null, lock:null, pinHash:null, pinDirty:false, synced:false, lastPl:null, lastShareTo:null, userId: auth ? auth.uid : null });
+  dirty.clear(); gone.clear(); save();
+}
+function signOut(expired){
+  auth = null; saveAuth(); resetLocal();
+  $('#lockScreen').classList.remove('on'); closeSheet();
+  show('login', false); history.replaceState({screen:'login'}, '');
+  if(expired) toast('Please sign in again', 3000);
+}
+let loginMode = 'in';
+$('#login').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  loginMode = b.dataset.mode;
+  $('#login').querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+  $('#lgGo').textContent = loginMode === 'in' ? 'Sign in' : 'Create account';
+  $('#lgPass').setAttribute('autocomplete', loginMode === 'in' ? 'current-password' : 'new-password');
+  $('#lgMsg').classList.remove('on');
+});
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const u = normName($('#lgUser').value), pw = $('#lgPass').value, msg = $('#lgMsg'), btn = $('#lgGo');
+  const say = t => { msg.textContent = t; msg.classList.add('on'); };
+  if([...u].length < 2) return say('Username needs at least 2 letters');
+  if(pw.length < 6) return say('Password needs at least 6 characters');
+  btn.disabled = true; msg.classList.remove('on');
+  try{
+    if(loginMode === 'up'){
+      let r;
+      try{ r = await fetch(`${SB_URL}/functions/v1/calm-signup`, { method:'POST', headers:{ apikey:SB_KEY, 'Content-Type':'application/json' }, body: JSON.stringify({ username:u, password:pw }) }); }
+      catch(_){ throw new Error('net'); }
+      if(!r.ok){
+        const j = await r.json().catch(() => ({}));
+        throw new Error({ username_taken:'taken', bad_username:'badname', bad_password:'badpw' }[j.error] || 'net');
+      }
     }
-    renderTime();
-  }, 1000);
-}
-function renderTime(){
-  const el = $('#timeLeft');
-  if(!db.kids || !db.kids.limit){ el.textContent = '🧸 Kids'; return; }
-  const left = Math.max(0, db.kids.limit - db.kids.used);
-  el.textContent = `⏱ ${Math.ceil(left/60)} min`;
-}
-/* Hold-to-exit (3 s). Pointer capture + no long-press menu so it works on iPhone and Android. */
-(() => {
-  const b = $('#lockBtn'), txt = $('#lockTxt'); let raf = null, t0 = 0, held = false;
-  const HOLD = 3000;
-  const reset = () => { cancelAnimationFrame(raf); raf = null; b.style.setProperty('--p', 0); txt.textContent = '🔒 Hold to exit'; };
-  const step = () => {
-    const p = (Date.now() - t0) / HOLD;
-    b.style.setProperty('--p', Math.min(p, 1));
-    txt.textContent = `Keep holding… ${Math.max(1, Math.ceil((HOLD - (Date.now() - t0)) / 1000))}`;
-    if(p >= 1){ held = false; reset(); grownUp(); return; }
-    raf = requestAnimationFrame(step);
-  };
-  const start = e => {
-    e.preventDefault(); if(raf) return;
-    held = true; t0 = Date.now();
-    try{ b.setPointerCapture(e.pointerId); }catch(_){}
-    raf = requestAnimationFrame(step);
-  };
-  const stop = () => {
-    if(!held) return; held = false;
-    if(Date.now() - t0 < HOLD) toast('Keep your finger on 🔒 for 3 seconds');
-    reset();
-  };
-  b.addEventListener('pointerdown', start);
-  b.addEventListener('pointerup', stop);
-  b.addEventListener('pointercancel', stop);
-  b.addEventListener('lostpointercapture', stop);
-  b.addEventListener('contextmenu', e => e.preventDefault());
-  b.addEventListener('touchstart', e => e.preventDefault(), { passive:false }); // stops iOS text selection / magnifier
-})();
-function grownUp(){
-  const timed = db.kids && db.kids.limit;
-  openSheet(`<h2>Grown-up options</h2><p>Kids mode is still on until you choose.</p>
-    ${timed ? '<button class="btn ghost big" id="gMore" style="margin-bottom:10px">＋ 10 more minutes</button>' : ''}
-    <button class="btn primary big" id="gExit">Turn off Kids mode</button>
-    <div class="row"><button class="btn ghost" id="gNo" style="flex:1">Cancel</button></div>`);
-  $('#gNo').onclick = closeSheet;
-  $('#gExit').onclick = () => { closeSheet(); exitKids(); };
-  const m = $('#gMore'); if(m) m.onclick = () => {
-    db.kids.limit = db.kids.used + 600; save(); closeSheet();
-    $('#breakCard').classList.remove('on'); renderTime();
-    try{ P.yt.playVideo(); }catch(e){}
-  };
-}
+    const j = await passwordLogin(u, pw);
+    setSession(j, u);
+    if(db.userId !== auth.uid) resetLocal();
+    $('#lgPass').value = '';
+    show('home', false); history.replaceState({screen:'home'}, '');
+    await loadAccount(); await pull();
+    handleShare(pendingShare); pendingShare = null;
+  }catch(err){
+    say({ wrong:'Wrong username or password', taken:'That username is already taken', badname:'That username is not allowed',
+      badpw:'Password needs at least 6 characters', net:"Can't connect — check your internet" }[err.message] || 'Something went wrong');
+  }finally{ btn.disabled = false; }
+};
+$('#logoutBtn').onclick = () => confirmBox('Log out?', 'Your playlists stay saved in your account.', 'Log out', () => signOut());
 
 /* ---------- app-like gestures: block pinch zoom (iPhone ignores user-scalable=no); double-tap zoom is off via touch-action ---------- */
 ['gesturestart','gesturechange','gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive:false }));
@@ -1027,15 +1256,6 @@ function applyTheme(){
 $('#themeBtn').onclick = () => { db.theme = { auto:'light', light:'dark', dark:'auto' }[db.theme || 'auto']; save(); applyTheme(); };
 darkMQ.addEventListener && darkMQ.addEventListener('change', applyTheme);
 
-load();
-applyTheme();
-dirty = new Set(db.dirty || []); gone = new Set(db.gone || []);
-history.replaceState({screen:'home'}, '');
-renderHome();
-if(db.kids && db.kids.active){
-  const p = getPl(db.kids.plId);
-  if(p && p.items.length) openPlayer(p.id); else { db.kids = null; save(); }
-}
 /* ---------- Receiving links from the Share menu ----------
    Android: once Calm Player is added to the home screen, it shows in YouTube's Share menu
    (manifest share_target) and opens as ./?title=…&text=…&url=…
@@ -1115,8 +1335,23 @@ async function fetchTitleText(vid){
   }
   return '';
 }
-const incomingShare = readShare();
-pull().finally(() => handleShare(incomingShare));
+
+/* ---------- start ---------- */
+load();
+applyTheme();
+dirty = new Set(db.dirty || []); gone = new Set(db.gone || []);
+let pendingShare = readShare();
+if(!auth){ show('login', false); history.replaceState({screen:'login'}, ''); }
+else {
+  if(db.userId !== auth.uid) resetLocal();
+  show('home', false); history.replaceState({screen:'home'}, '');
+  if(db.kids && db.kids.active){
+    const p = getPl(db.kids.plId);
+    if(p && p.items.length) openPlayer(p.id); else { db.kids = null; save(); }
+  }
+  loadAccount().finally(() => pull().finally(() => { handleShare(pendingShare); pendingShare = null; }));
+}
+lockTick(); setInterval(lockTick, 1000);
 if('serviceWorker' in navigator && location.protocol === 'https:')
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
