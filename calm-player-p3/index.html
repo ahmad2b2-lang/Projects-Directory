@@ -157,6 +157,18 @@ textarea.input{min-height:96px;resize:none}
 .pick .th{height:66px;font-size:24px;margin-bottom:6px;outline:3px solid transparent;outline-offset:-3px}
 .pick button.on .th{outline-color:#43C8FF;box-shadow:0 0 0 4px rgba(67,200,255,.35)}
 .pick .new .th{background:var(--card);border:2px dashed var(--line);color:var(--teal);font-size:28px}
+.sbox{display:flex;gap:8px;margin-bottom:12px}
+.sbox .input{flex:1}
+.sbox .btn{min-height:52px;width:56px;padding:0;font-size:20px;flex:none}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+#sRes{min-height:60px}
+.sres .th{width:120px;height:68px}
+.sres.shorts .th{width:52px;height:84px}
+.sres small{display:block;margin-top:2px}
+.dur{position:absolute;inset-inline-end:5px;bottom:5px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;z-index:1;direction:ltr}
+.addmark,.okmark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:900;font-size:18px}
+.addmark{background:rgba(67,200,255,.16);color:var(--teal)}
+.okmark{background:#22C58B;color:#fff}
 .kinds{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .kind{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 8px;text-align:center;font-family:var(--fh);font-size:17px}
 .kind.on{border-color:#43C8FF;box-shadow:0 0 0 3px rgba(67,200,255,.3)}
@@ -510,10 +522,13 @@ const STR = {
   no_link_share:"That share didn't include a YouTube link",
   tour1_t:'Welcome to Youth Player!', tour1:'Only the videos you choose — no suggestions, no endless scrolling. Here is a quick tour.',
   tour2_t:'Your playlists', tour2:'We added two examples for you. Tap a playlist to open it, play it or edit it.',
-  tour3_t:'Add videos here', tour3:'In YouTube tap Share → Copy link, then tap ＋ Add. One more tap and it is in your playlist.',
+  tour3_t:'Add videos here', tour3:'Tap ＋ Add and search YouTube right here. Tap a video and it goes into your playlist — no copying or pasting.',
   tour4_t:'Your account', tour4:'Switch language, choose a light or dark look, or log out.',
   tour5_t:'For the kids 🧸', tour5:'While a video plays, ⚙️ Settings has Kids mode and an auto-lock timer, both protected by your own PIN.',
-  tour_go:"Let's go!", open:'Open'
+  tour_go:"Let's go!", open:'Open',
+  search_ph:'Search YouTube…', search_go:'Search', searching:'Searching…', no_results:'Nothing found. Try other words.',
+  s_no_key:'Search is not switched on yet — the YouTube key is missing.', s_quota:"Today's searches are used up. Try again tomorrow.", s_bad_key:'The YouTube key is not working.',
+  s_hint:'Search YouTube and tap a video to add it.', paste_instead:'Paste a link instead', added_mark:'Added ✓', search_again:'Back to search'
  },
  ar: {
   appName:'مشغّل الشباب', tagline:'قوائم تشغيلك الخاصة بك.', signin:'تسجيل الدخول', signup:'إنشاء حساب', username:'اسم المستخدم', password:'كلمة المرور',
@@ -559,10 +574,13 @@ const STR = {
   no_link_share:'لم تتضمّن المشاركة رابط يوتيوب',
   tour1_t:'أهلاً بك في مشغّل الشباب!', tour1:'فقط الفيديوهات التي تختارها — بلا اقتراحات ولا تمرير لا ينتهي. إليك جولة سريعة.',
   tour2_t:'قوائمك', tour2:'أضفنا لك قائمتين كمثال. اضغط على أي قائمة لفتحها أو تشغيلها أو تعديلها.',
-  tour3_t:'أضف الفيديوهات من هنا', tour3:'في يوتيوب اضغط مشاركة ← نسخ الرابط، ثم اضغط ＋ إضافة. ضغطة أخرى ويصبح في قائمتك.',
+  tour3_t:'أضف الفيديوهات من هنا', tour3:'اضغط ＋ إضافة وابحث في يوتيوب من هنا مباشرة. اضغط على أي فيديو ليُضاف إلى قائمتك — بلا نسخ ولا لصق.',
   tour4_t:'حسابك', tour4:'غيّر اللغة، واختر المظهر الفاتح أو الداكن، أو سجّل الخروج.',
   tour5_t:'للأطفال 🧸', tour5:'أثناء التشغيل ستجد في ⚙️ الإعدادات وضع الأطفال ومؤقّت القفل التلقائي، وكلاهما محميّ برمزك السري.',
-  tour_go:'لنبدأ!', open:'فتح'
+  tour_go:'لنبدأ!', open:'فتح',
+  search_ph:'ابحث في يوتيوب…', search_go:'بحث', searching:'جارٍ البحث…', no_results:'لم نجد شيئاً. جرّب كلمات أخرى.',
+  s_no_key:'البحث غير مفعّل بعد — مفتاح يوتيوب غير موجود.', s_quota:'انتهت عمليات البحث لهذا اليوم. حاول غداً.', s_bad_key:'مفتاح يوتيوب لا يعمل.',
+  s_hint:'ابحث في يوتيوب واضغط على فيديو لإضافته.', paste_instead:'الصق رابطاً بدلاً من ذلك', added_mark:'أُضيف ✓', search_again:'العودة إلى البحث'
  }
 };
 let db = { lang:'ar', theme:'auto', userId:null, lock:null, lockAction:'kids', lockMins:20, pinHash:null, pinDirty:false, playlists:[], kids:null,
@@ -775,11 +793,51 @@ function openAccount(){
 }
 
 /* ================= ADD (one place for everything) ================= */
-async function openAddSheet(opts = {}){
-  let vids = opts.vids;
-  if(!vids && !opts.target){ try{ const txt = await navigator.clipboard.readText(); const v = linksIn(txt || ''); if(v.length) vids = v; }catch(e){} }
-  if(vids && vids.length){ pickSheet(vids, opts.title || '', !opts.vids || opts.fromClip); return; }
-  pasteSheet(opts.target);
+/* Add = search YouTube inside the app (no copy/paste, so no iPhone "Paste" bubble).
+   A shared link (Android Share menu) still goes straight to the playlist picker. */
+let S = null;   // search state, kept while adding several videos
+function openAddSheet(opts = {}){
+  if(opts.vids && opts.vids.length){ pickSheet(opts.vids, opts.title || '', true); return; }
+  const tp = opts.target && getPl(opts.target);
+  S = { q:'', kind: tp ? tp.type : (S && !S.target ? S.kind : 'videos'), results:null, err:'', busy:false, target: opts.target || null, added:new Set() };
+  searchSheet(true);
+}
+function searchSheet(focus){
+  const r = S.results;
+  const fmt = sec => sec ? `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}` : '';
+  openSheet(`<h2>${t('add_video')}</h2><p class="m">${t('s_hint')}</p>
+    <form class="sbox" id="sForm"><input class="input" id="sQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(t('search_ph'))}" value="${esc(S.q)}">
+      <button class="btn primary" id="sGo" type="submit" aria-label="${esc(t('search_go'))}">🔍</button></form>
+    ${S.target ? '' : `<div class="seg"><button data-kind="videos" class="${S.kind === 'videos' ? 'on' : ''}">▬ ${t('type_videos')}</button><button data-kind="shorts" class="${S.kind === 'shorts' ? 'on' : ''}">▮ ${t('type_shorts')}</button></div>`}
+    <div id="sRes">${S.busy ? `<p class="m" style="text-align:center">${t('searching')}</p>`
+      : S.err ? `<p class="err" style="text-align:center">${esc(S.err)}</p>`
+      : r && !r.length ? `<p class="m" style="text-align:center">${t('no_results')}</p>`
+      : r ? r.map((v,i) => `<button class="vrow sres ${S.kind}" data-r="${i}"><span class="th ${S.kind}">${thImg(v.id)}${v.seconds ? `<span class="dur">${fmt(v.seconds)}</span>` : ''}</span>
+          <span class="tx"><b>${esc(v.title)}</b><small>${esc(v.channel)}</small></span>${S.added.has(v.id) ? `<span class="okmark">✓</span>` : `<span class="addmark">＋</span>`}</button>`).join('') : ''}</div>
+    <button class="link center" id="sPaste">${t('paste_instead')}</button>
+    ${S.added.size ? `<button class="btn primary wide" id="sDone" style="margin-top:8px">${t('done')}</button>` : ''}`);
+  $('#sForm').onsubmit = e => { e.preventDefault(); const q = $('#sQ').value.trim(); if(q){ $('#sQ').blur(); runSearch(q); } };
+  $$('#sheet [data-kind]').forEach(b => b.onclick = () => { S.kind = b.dataset.kind; S.q = $('#sQ').value.trim(); if(S.q) runSearch(S.q); else searchSheet(false); });
+  $$('#sheet [data-r]').forEach(b => b.onclick = () => {
+    const v = S.results[+b.dataset.r], vids = [{ id:v.id, shorts:S.kind === 'shorts' }];
+    if(S.added.has(v.id)) return;
+    if(S.target) addToPlaylist(getPl(S.target), vids, v.title, () => { S.added.add(v.id); searchSheet(false); });
+    else pickSheet(vids, v.title, false, () => { S.added.add(v.id); searchSheet(false); });
+  });
+  $('#sPaste').onclick = () => pasteSheet(S.target);
+  const d = $('#sDone'); if(d) d.onclick = closeSheet;
+  if(focus && !r) setTimeout(() => { const q = $('#sQ'); if(q) q.focus(); }, 280);
+}
+async function runSearch(q){
+  S.q = q; S.busy = true; S.err = ''; S.results = null; searchSheet(false);
+  try{
+    const r = await api('/functions/v1/yt-search', { method:'POST', body:JSON.stringify({ q, kind:S.kind, lang:db.lang }) });
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok) S.err = t({ no_key:'s_no_key', quota:'s_quota', bad_key:'s_bad_key' }[j.error] || 'err_net');
+    else S.results = j.items || [];
+  }catch(e){ S.err = t('err_net'); }
+  S.busy = false;
+  if($('#sRes') && S.q === q) searchSheet(false);
 }
 function pasteSheet(target){
   openSheet(`<h2>${t('paste_title')}</h2><p class="m">${t('paste_hint')}</p>
@@ -796,7 +854,7 @@ function pasteSheet(target){
   const e = $('#pEmpty'); if(e) e.onclick = () => emptySheet();
   setTimeout(() => { const ta = $('#pasteTxt'); if(ta) ta.focus(); }, 250);
 }
-function pickSheet(vids, title, fromClip){
+function pickSheet(vids, title, fromClip, after){
   const v = vids[0], type = v.shorts ? 'shorts' : 'videos';
   const lists = db.playlists.filter(p => p.type === type).sort((a,b) => (b.id === db.lastShareTo) - (a.id === db.lastShareTo));
   let sel = lists[0] ? lists[0].id : 'new', name = '';
@@ -808,7 +866,9 @@ function pickSheet(vids, title, fromClip){
       <div class="pick">${lists.map(p => `<button data-sel="${p.id}" class="${sel === p.id ? 'on' : ''}"><span class="th ${p.type}">${p.items[0] ? thImg(p.items[0].id) : '▶'}</span>${esc(p.name)}</button>`).join('')}
         <button data-sel="new" class="new ${sel === 'new' ? 'on' : ''}"><span class="th">＋</span>${t('new_playlist')}</button></div>
       ${sel === 'new' ? `<input class="input" id="newName" maxlength="60" placeholder="${esc(t('pl_name_ph'))}" value="${esc(name)}" style="margin-bottom:12px">` : ''}
-      <button class="btn primary wide" id="addGo">✓ ${sp ? esc(t('add_to', { name:sp.name })) : t('create_add')}</button>`);
+      <button class="btn primary wide" id="addGo">✓ ${sp ? esc(t('add_to', { name:sp.name })) : t('create_add')}</button>
+      ${after ? `<button class="link center" id="pickBack">${t('search_again')}</button>` : ''}`);
+    const pb = $('#pickBack'); if(pb) pb.onclick = () => searchSheet(false);
     if(!title && vids.length === 1) fetchTitleText(v.id).then(x => { title = x; const el = $('#fTitle'); if(el) el.textContent = x || t('untitled'); });
     else if(vids.length > 1) $('#fTitle').textContent = vids.length + ' × ' + t(v.shorts ? 'kind_short' : 'kind_video');
     $$('#sheet [data-sel]').forEach(b => b.onclick = () => { if(sel === 'new'){ const n = $('#newName'); if(n) name = n.value; } sel = b.dataset.sel; draw(); });
@@ -816,7 +876,7 @@ function pickSheet(vids, title, fromClip){
     $('#addGo').onclick = () => {
       let p = getPl(sel);
       if(!p){ p = newPlaylist((name || '').trim() || t(type === 'shorts' ? 'def_shorts' : 'def_videos'), type); }
-      db.lastShareTo = p.id; addToPlaylist(p, vids, vids.length === 1 ? title : '');
+      db.lastShareTo = p.id; addToPlaylist(p, vids, vids.length === 1 ? title : '', after);
     };
   };
   draw();
@@ -825,13 +885,14 @@ function newPlaylist(name, type){
   const p = { id:uid(), name, type, items:[], last:0, shuffle:true, created:new Date().toISOString() };
   db.playlists.unshift(p); touch(p.id, 100); return p;
 }
-function addToPlaylist(p, vids, title){
+function addToPlaylist(p, vids, title, after){
   let a = 0, d = 0, w = 0; const added = [];
   for(const v of vids){
     if(p.type === 'videos' && v.shorts || p.type === 'shorts' && !v.shorts && vids.length > 1 && vids[0].shorts !== v.shorts){ w++; continue; }
     if(p.items.some(i => i.id === v.id)){ d++; continue; }
     p.items.push({ id:v.id, title: vids.length === 1 ? (title || '') : '' }); added.push(v.id); a++;
   }
+  if(after){ if(a){ touch(p.id, 100); rerender(); } toast(a ? t('added_to', { name:p.name }) : t('already_in', { name:p.name })); after(); return; }
   closeSheet();
   if(!a && d && vids.length === 1){ toast(t('already_in', { name:p.name })); return; }
   touch(p.id, 100); rerender();
