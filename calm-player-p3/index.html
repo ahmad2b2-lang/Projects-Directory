@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#FAF7F2">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EEF0FF" id="themeColor">
 <title>Calm Player</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -14,10 +14,15 @@
 <meta name="apple-mobile-web-app-title" content="Calm Player">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script>
+/* Theme: "auto" follows the phone; the choice is kept on this device. */
+(function(){ var t='auto'; try{ t=(JSON.parse(localStorage.getItem('calmplayer.v2')||'{}').theme)||'auto'; }catch(e){}
+  var dark = t==='dark' || (t==='auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'; })();
+</script>
 <style>
 :root{
-  color-scheme: light only;
   --bg:#FAF7F2; --card:#FFFFFF; --ink:#1F2933; --mute:#6B7280; --line:#ECE6DC;
   --teal:#2A9D8F; --teal-soft:#E3F3F1; --coral:#E76F51; --coral-soft:#FCE9E3;
   --sun:#FFD166; --sun-soft:#FFF4D6; --sky:#5AA9E6; --pink:#F49CBB;
@@ -193,6 +198,104 @@ textarea.input{min-height:96px;resize:vertical;font-size:16px}
 #lockBtn .ring{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*100%);background:var(--teal);opacity:.3;pointer-events:none}
 #lockBtn span{position:relative;pointer-events:none}
 #timeLeft{background:#fff}
+
+/* ================= THEME (playful & glossy) ================= */
+:root,[data-theme="light"]{
+  color-scheme:light;
+  --bg:#EEF0FF; --bg-grad:radial-gradient(120% 70% at 10% 0%,#DCEBFF 0%,transparent 60%),radial-gradient(90% 60% at 100% 30%,#F3E3FF 0%,transparent 60%),linear-gradient(180deg,#F2F3FF,#EEE8FF);
+  --card:#FFFFFF; --card-2:#F6F4FF; --ink:#211A4D; --mute:#6E6A99; --line:#E3DFFB;
+  --glass:rgba(255,255,255,.78); --glass-line:rgba(120,100,220,.14);
+  --teal:#1E9BF0; --teal-soft:#E0F1FF; --coral:#F0468C; --coral-soft:#FFE3EF;
+  --sun:#FFC23D; --sun-soft:#FFF3D1; --purple:#8B5CF6; --purple-soft:#EEE6FF; --pink:#FF6FB1; --green:#22C58B;
+  --grad-primary:linear-gradient(180deg,#45C3FF 0%,#1E86EE 100%);
+  --grad-shorts:linear-gradient(180deg,#FF7AB8 0%,#E2338A 100%);
+  --grad-purple:linear-gradient(180deg,#A47BFF 0%,#7445E8 100%);
+  --grad-sun:linear-gradient(180deg,#FFD866 0%,#FFAE21 100%);
+  --frame:#D9D5F2; --overlay:rgba(243,241,255,.95); --soft-pill:rgba(255,255,255,.92);
+  --shadow:0 6px 20px rgba(90,70,200,.10); --glow-p:0 8px 20px rgba(30,134,238,.35); --glow-s:0 8px 20px rgba(226,51,138,.30);
+  --kids-bg:radial-gradient(80% 50% at 20% 0%,#FFE6A8,transparent 70%),radial-gradient(70% 50% at 100% 100%,#FFC9E4,transparent 70%),#FFF4D6;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1A1F4A; --bg-grad:radial-gradient(110% 60% at 0% 0%,#2C4A9A 0%,transparent 55%),radial-gradient(90% 60% at 100% 35%,#4B2D8C 0%,transparent 60%),linear-gradient(180deg,#1C2454 0%,#221B4E 60%,#170F38 100%);
+  --card:rgba(255,255,255,.08); --card-2:rgba(255,255,255,.05); --ink:#F4F2FF; --mute:#AEB2DA; --line:rgba(255,255,255,.12);
+  --glass:rgba(40,40,105,.62); --glass-line:rgba(255,255,255,.14);
+  --teal:#43C8FF; --teal-soft:rgba(67,200,255,.16); --coral:#FF6FB1; --coral-soft:rgba(255,111,177,.18);
+  --sun:#FFC93C; --sun-soft:rgba(255,201,60,.16); --purple:#A98BFF; --purple-soft:rgba(169,139,255,.18); --pink:#FF6FB1; --green:#4ADE9B;
+  --frame:#0F1336; --overlay:rgba(26,24,70,.94); --soft-pill:rgba(30,30,80,.85);
+  --shadow:0 8px 26px rgba(0,0,0,.30); --glow-p:0 8px 22px rgba(67,200,255,.35); --glow-s:0 8px 22px rgba(255,111,177,.35);
+  --kids-bg:radial-gradient(80% 50% at 15% 0%,#5B3BB8,transparent 70%),radial-gradient(70% 50% at 100% 100%,#B0377E,transparent 70%),#24185A;
+}
+html{background:var(--bg)}
+body{background:var(--bg-grad);background-attachment:fixed;min-height:100dvh}
+h1,h2,h3,.pl-name,.p-title,.btn,.pill,.type-card,.chip{font-family:Fredoka,Nunito,system-ui,sans-serif;letter-spacing:.2px}
+h1{font-size:30px;font-weight:700;background:linear-gradient(90deg,var(--teal),var(--purple) 55%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-weight:700}
+/* glossy buttons */
+.btn{font-weight:600;border-radius:16px}
+.primary{background:var(--grad-primary);color:#fff;box-shadow:var(--glow-p),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.12)}
+.ghost{background:var(--glass);border:1.5px solid var(--glass-line);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.icon-btn{border-radius:50%;background:var(--grad-primary);color:#fff;border:0;box-shadow:var(--glow-p),inset 0 2px 0 rgba(255,255,255,.35)}
+#clipBtn{background:var(--grad-purple);color:#fff;border:0;box-shadow:0 8px 20px rgba(116,69,232,.35),inset 0 2px 0 rgba(255,255,255,.3)}
+.danger-text{color:var(--coral)}
+/* cards: glassy with a coloured edge */
+.pl,.item,.upnext,.empty,.type-card,.sheet{background:var(--card);border:1px solid var(--glass-line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pl{border-radius:22px;padding:12px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.pl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grad-primary)}
+.pl:has(.pl-thumb.shorts)::before{background:var(--grad-shorts)}
+.pl-thumb{border-radius:16px;background:var(--grad-primary);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.pl-thumb.shorts{background:var(--grad-shorts)}
+.badge{background:rgba(255,255,255,.95);color:#1E86EE;font-family:Fredoka,sans-serif;font-weight:600}
+.shorts .badge{color:#E2338A}
+.pl-actions .btn{border-radius:14px}
+.empty{border:2px dashed var(--glass-line)}
+.item{border-radius:16px}
+.item .ctl button{color:var(--mute)}
+.item .ctl button:active{background:var(--card-2)}
+.input{background:var(--card);color:var(--ink);border:1.5px solid var(--glass-line);border-radius:16px}
+.input::placeholder{color:var(--mute)}
+.input:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.typechip.videos{background:var(--grad-primary);color:#fff}
+.typechip.shorts{background:var(--grad-shorts);color:#fff}
+.msg{background:var(--sun-soft);color:var(--ink)}
+.sticky-bottom{background:linear-gradient(transparent,var(--bg) 35%)}
+.type-card{border-width:2px;border-radius:22px}
+.type-card.videos .shape{background:var(--grad-primary);border-radius:10px;box-shadow:var(--glow-p)}
+.type-card.shorts .shape{background:var(--grad-shorts);border-radius:10px;box-shadow:var(--glow-s)}
+.backdrop{background:rgba(10,8,40,.45)}
+.sheet{background:var(--glass);border-radius:28px 28px 0 0;color:var(--ink)}
+[data-theme="dark"] .sheet{background:rgba(36,34,96,.92)}
+.pick button,.chip{background:var(--card);border:1.5px solid var(--glass-line);color:var(--ink)}
+.chip.on{background:var(--grad-primary);color:#fff;border-color:transparent}
+.toast{background:#211A4D;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+[data-theme="dark"] .toast{background:#F4F2FF;color:#211A4D}
+.sync{color:var(--mute)}
+.theme-btn{color:var(--mute);font-weight:700;font-size:13px;padding:10px 14px;border-radius:999px;background:var(--card);border:1px solid var(--glass-line)}
+/* player */
+#player{background:var(--bg-grad),var(--bg)}
+.pill{background:var(--glass);border:1.5px solid var(--glass-line);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pill.on{background:var(--grad-sun);border-color:transparent;color:#3A2600}
+#kidsBtn{background:var(--grad-purple);color:#fff;border-color:transparent}
+#frameWrap{background:var(--frame);border-radius:26px;box-shadow:0 14px 40px rgba(20,10,80,.30),0 0 0 3px rgba(255,255,255,.10)}
+.flash{background:var(--soft-pill);color:var(--ink)}
+.overlay{background:var(--overlay);color:var(--ink)}
+.round{background:var(--grad-primary);box-shadow:var(--glow-p),inset 0 3px 0 rgba(255,255,255,.35)}
+.counter,.swipe-hint{background:var(--soft-pill);color:var(--ink)}
+.p-title{font-weight:600}
+.p-ctl button{background:var(--glass);border:1.5px solid var(--glass-line);color:var(--ink);box-shadow:var(--shadow)}
+.p-ctl button.main{background:var(--grad-primary);color:#fff;box-shadow:var(--glow-p),inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.12)}
+#player.shorts .p-ctl button.main{background:var(--grad-shorts);box-shadow:var(--glow-s),inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.12)}
+.upnext{border-radius:18px}
+.upnext .all button{border-top:1px solid var(--line)}
+.upnext .all button.cur{color:var(--teal)}
+.link{color:var(--teal)}
+/* kids mode */
+#player.kidson{background:var(--kids-bg)}
+#player.kidson #frameWrap{border:6px solid rgba(255,255,255,.9)}
+#player.kidson .p-ctl button{background:var(--grad-sun);color:#3A2600;box-shadow:0 6px 0 rgba(0,0,0,.12),inset 0 3px 0 rgba(255,255,255,.4)}
+#player.kidson .p-ctl button.main{background:linear-gradient(180deg,#FF8FC4,#F0468C);color:#fff}
+#lockBtn,#timeLeft{background:var(--soft-pill);color:var(--ink)}
+#lockBtn .ring{background:var(--teal)}
 </style>
 </head>
 <body>
@@ -206,7 +309,8 @@ textarea.input{min-height:96px;resize:vertical;font-size:16px}
     <button class="btn primary big" id="newBtn">＋ New playlist</button>
     <button class="btn ghost big" id="clipBtn" style="margin-top:10px">📋 Add copied link</button>
     <p class="hint" style="text-align:center">In YouTube tap <b>Share → Copy link</b>, then tap the button above.</p>
-    <div class="foot"><span class="sync"></span></div>
+    <span class="sync"></span>
+    <div class="foot"><button class="theme-btn" id="themeBtn"></button></div>
   </div>
 </section>
 
@@ -304,7 +408,7 @@ const SB_KEY = "sb_publishable_9YylflVQca-62NHsBKSTeA_GY896nj3";
 const TABLE = `${SB_URL}/rest/v1/player_playlists`;
 const HDR = { apikey: SB_KEY, 'Content-Type': 'application/json' };
 
-let db = { playlists: [], kids: null, autoNext: true, hintSeen: false, dirty: [], gone: [], synced: false };
+let db = { theme: "auto", playlists: [], kids: null, autoNext: true, hintSeen: false, dirty: [], gone: [], synced: false };
 function load(){
   try{ const r = localStorage.getItem(KEY); if(r) db = Object.assign(db, JSON.parse(r)); }catch(e){}
   if(!Array.isArray(db.playlists)) db.playlists = [];
@@ -911,7 +1015,20 @@ function grownUp(){
 document.addEventListener('touchmove', e => { if(e.touches.length > 1) e.preventDefault(); }, { passive:false });
 
 /* ---------- start ---------- */
+/* ---------- theme switch: Auto (phone setting) → Light → Dark ---------- */
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){
+  const t = db.theme || 'auto';
+  const dark = t === 'dark' || (t === 'auto' && darkMQ.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('#themeColor').setAttribute('content', dark ? '#1C2454' : '#EEF0FF');
+  $('#themeBtn').textContent = { auto:'🌓 Theme: Auto', light:'☀️ Theme: Light', dark:'🌙 Theme: Dark' }[t];
+}
+$('#themeBtn').onclick = () => { db.theme = { auto:'light', light:'dark', dark:'auto' }[db.theme || 'auto']; save(); applyTheme(); };
+darkMQ.addEventListener && darkMQ.addEventListener('change', applyTheme);
+
 load();
+applyTheme();
 dirty = new Set(db.dirty || []); gone = new Set(db.gone || []);
 history.replaceState({screen:'home'}, '');
 renderHome();
