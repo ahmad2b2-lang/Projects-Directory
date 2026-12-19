@@ -1,6 +1,6 @@
 // Youth Player service worker: lets the app be installed (needed for the Share menu)
 // and opens instantly. Only this app's own files are cached; YouTube and Supabase always go to the network.
-const CACHE = 'calm-player-v8';
+const CACHE = 'calm-player-v9';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

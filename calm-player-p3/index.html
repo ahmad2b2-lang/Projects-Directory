@@ -538,7 +538,7 @@ const STR = {
   search_ph:'Search YouTube…', search_go:'Search', searching:'Searching…', no_results:'Nothing found. Try other words.',
   s_no_key:'Search is not switched on yet — the YouTube key is missing.', s_quota:"Today's searches are used up. Try again tomorrow.", s_bad_key:'The YouTube key is not working.',
   s_hint:'Search YouTube and tap a video to add it.', paste_instead:'Paste a link instead', added_mark:'Added ✓', search_again:'Back to search',
-  public_lists:'🌍 Public', by:'by {name}', vis_label:'Who can see it', vis_private:'🔒 Only me', vis_public:'🌍 Everyone',
+  public_lists:'🌍 Public', pub_lock:'The Public tab needs a grown-up’s PIN', vis_label:'Who can see it', vis_private:'🔒 Only me', vis_public:'🌍 Everyone',
   made_public:'Now everyone in the app can see it', made_private:'Now only you can see it', save_copy:'＋ Save a copy', copied:'Saved to your playlists ✓',
   no_public:'No public playlists yet', no_public_t:'When someone makes a playlist public, it shows up here.', public_badge:'🌍 Public',
   inst_t:'Install Youth Player 📲', inst_b:'Put it on your home screen: it opens full screen like a real app, starts faster, and you can share YouTube videos straight to it.',
@@ -597,7 +597,7 @@ const STR = {
   search_ph:'ابحث في يوتيوب…', search_go:'بحث', searching:'جارٍ البحث…', no_results:'لم نجد شيئاً. جرّب كلمات أخرى.',
   s_no_key:'البحث غير مفعّل بعد — مفتاح يوتيوب غير موجود.', s_quota:'انتهت عمليات البحث لهذا اليوم. حاول غداً.', s_bad_key:'مفتاح يوتيوب لا يعمل.',
   s_hint:'ابحث في يوتيوب واضغط على فيديو لإضافته.', paste_instead:'الصق رابطاً بدلاً من ذلك', added_mark:'أُضيف ✓', search_again:'العودة إلى البحث',
-  public_lists:'🌍 العامة', by:'من {name}', vis_label:'من يمكنه رؤيتها', vis_private:'🔒 أنا فقط', vis_public:'🌍 الجميع',
+  public_lists:'🌍 العامة', pub_lock:'قسم القوائم العامة يحتاج رمز الكبار', vis_label:'من يمكنه رؤيتها', vis_private:'🔒 أنا فقط', vis_public:'🌍 الجميع',
   made_public:'أصبحت مرئية لكل مستخدمي التطبيق', made_private:'أصبحت مرئية لك فقط', save_copy:'＋ احفظ نسخة', copied:'حُفظت في قوائمك ✓',
   no_public:'لا توجد قوائم عامة بعد', no_public_t:'عندما يجعل أحدهم قائمته عامة ستظهر هنا.', public_badge:'🌍 عامة',
   inst_t:'ثبّت مشغّل الشباب 📲', inst_b:'ضعه على الشاشة الرئيسية: يفتح بملء الشاشة كتطبيق حقيقي، ويعمل أسرع، ويمكنك مشاركة فيديوهات يوتيوب إليه مباشرة.',
@@ -695,7 +695,7 @@ async function loadPublic(){
     const r = await api('/rest/v1/rpc/calm_public_lists', { method:'POST', body:'{}' }); if(!r.ok) return;
     const old = new Map((db.publicLists || []).map(p => [p.id, p]));
     db.publicLists = (await r.json()).map(x => ({ id:x.id, name:x.name, type:x.type, items:Array.isArray(x.items) ? x.items : [], created:x.created_at,
-      by:x.username, shuffle: old.has(x.id) ? old.get(x.id).shuffle : true, last:0 }));
+      shuffle: old.has(x.id) ? old.get(x.id).shuffle : true, last:0 }));
     save(); if(screen === 'home' && db.homeTab === 'public') renderHome();
   }catch(e){}
 }
@@ -803,7 +803,7 @@ function renderHome(){
     T.className = 'tiles';
     T.innerHTML = L.map(p => `<button class="tile ${p.type}" data-open="${p.id}">
       <span class="th ${p.type}">${p.items[0] ? thImg(p.items[0].id) : '▶'}<span class="chipT">${p.type === 'shorts' ? '▮' : '▬'} ${countLabel(p)}</span></span>
-      <b>${esc(p.name)}</b><small class="by">${esc(t('by', { name:p.by }))}</small></button>`).join('');
+      <b>${esc(p.name)}</b><small class="by">${t('public_badge')}</small></button>`).join('');
     return;
   }
   if(!db.playlists.length){
@@ -818,7 +818,17 @@ function renderHome(){
       <span class="th ${p.type}">${p.items[0] ? thImg(p.items[0].id) : (p.type === 'shorts' ? '▮' : '▶')}${p.isPublic ? '<span class="pubchip">🌍</span>' : ''}<span class="chipT">${p.type === 'shorts' ? '▮' : '▬'} ${countLabel(p)}</span></span>
       <b>${esc(p.name)}</b><small>${t(p.type === 'shorts' ? 'type_shorts' : 'type_videos')}</small></button>`).join('');
 }
-$('#homeTabs').onclick = e => { const b = e.target.closest('[data-tab]'); if(!b) return; db.homeTab = b.dataset.tab; save(); renderHome(); if(db.homeTab === 'public') loadPublic(); };
+/* The Public tab needs a grown-up's PIN; it stays open until the app is closed or put in the background. */
+let pubOK = false;
+function showTab(tab){ db.homeTab = tab; save(); renderHome(); if(tab === 'public') loadPublic(); }
+$('#homeTabs').onclick = e => {
+  const b = e.target.closest('[data-tab]'); if(!b) return;
+  if(b.dataset.tab === 'public' && !pubOK){ askPin(() => { closeSheet(); pubOK = true; showTab('public'); }, t('pub_lock')); return; }
+  showTab(b.dataset.tab);
+};
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'hidden'){ pubOK = false; if(db.homeTab === 'public'){ db.homeTab = 'mine'; save(); if(screen === 'home') renderHome(); } }
+});
 $('#tiles').onclick = e => { const b = e.target.closest('[data-open]'); if(b) openPl(b.dataset.open); };
 $('#fab').onclick = () => openAddSheet();
 $('#avatarBtn').onclick = openAccount;
@@ -971,7 +981,7 @@ function renderPl(){
   const mine = isMine(p.id);
   c.innerHTML = `${p.items[0] ? thImg(p.items[0].id) : ''}<div class="tl"><button class="round" id="plBack"><span class="flip">←</span></button>
       ${mine ? `<button class="pill" id="plEdit">✏️ ${t('edit')}</button>` : `<button class="pill" id="plCopy">${t('save_copy')}</button>`}</div>
-    <h2><small>${p.type === 'shorts' ? '▮' : '▬'} ${t(p.type === 'shorts' ? 'type_shorts' : 'type_videos')} · ${p.items.length}${mine ? (p.isPublic ? ' · ' + t('public_badge') : '') : ' · ' + esc(t('by', { name:p.by }))}</small>${esc(p.name)}</h2>`;
+    <h2><small>${p.type === 'shorts' ? '▮' : '▬'} ${t(p.type === 'shorts' ? 'type_shorts' : 'type_videos')} · ${p.items.length}${p.isPublic || !mine ? ' · ' + t('public_badge') : ''}</small>${esc(p.name)}</h2>`;
   $('#plBack').onclick = () => history.back();
   if(mine) $('#plEdit').onclick = openEdit;
   else $('#plCopy').onclick = () => {
@@ -1602,7 +1612,7 @@ darkMQ.addEventListener && darkMQ.addEventListener('change', applyTheme);
 document.addEventListener('touchmove', e => { if(e.touches.length > 1) e.preventDefault(); }, { passive:false });
 
 /* ================= START ================= */
-load();
+load(); db.homeTab = 'mine';
 dirty = new Set(db.dirty || []); gone = new Set(db.gone || []);
 applyTheme(); applyLang();
 pendingShare = readShare();
